@@ -1815,17 +1815,21 @@ function loadPresets(){ try{ var r=localStorage.getItem(PRE_KEY); return r?JSON.
 function savePresets(l){ try{ localStorage.setItem(PRE_KEY, JSON.stringify(l)); }catch(e){ alert('저장 공간이 부족해요'); } }
 /* 항상 들어 있는 기본 프리셋 — 지울 수 없다 */
 var FIXED_PRESETS=[
+/* 한글 회지 원고 값에 맞춤 (A5 148×210mm = 900×1277px, 1mm ≈ 6.08px)
+   글자 21px ≈ 10pt · 줄간격 180% · 양쪽 정렬은 그대로.
+   자간 -8% (21px × 0.08 ≈ 1.7) · 장평 100% · 좌우 여백 = (안쪽 20 + 바깥 20 + 제본 5mm) ÷ 2 ≈ 22.5mm
+   위아래 여백 = 한 쪽에 25줄 · 첫 줄 들여쓰기 10pt(≈22px) · 문단 사이 띄움 없음 */
 { name:'소설', data:{
-  v:{ font:'"Pretendard",sans-serif', size:'21', lh:'18', ls:'-1.3', stretch:'96',
-      rowGap:'0', sayGap:'6', dirGap:'10', paraGap:'20', colGap:'32',
-      nameW:'7', dirInd:'20', quoteW:'2', quoteGap:'16',
-      pw:'900', padX:'105', padY:'125', ts:'26', tg:'34', hlBand:'55',
+  v:{ font:'"Pretendard",sans-serif', size:'21', lh:'18', ls:'-1.7', stretch:'100',
+      rowGap:'0', sayGap:'0', dirGap:'0', paraGap:'20', colGap:'32',
+      nameW:'7', dirInd:'22', quoteW:'2', quoteGap:'16',
+      pw:'900', padX:'135', padY:'165', ts:'26', tg:'34', hlBand:'55',
       cBg:'#ffffff', cBgT:'#ffffff', cFg:'#1f1d1a', cFgT:'#1f1d1a',
       cName:'#1f1d1a', cNameT:'#1f1d1a', cTr:'#6b665e', cTrT:'#6b665e',
       cDir:'#1f1d1a', cDirT:'#1f1d1a', cTitle:'#1f1d1a', cTitleT:'#1f1d1a',
       cQuote:'#cfc9bd', cQuoteT:'#cfc9bd', cQInk:'#1f1d1a', cQInkT:'#1f1d1a' },
   segs:{ segNameCol:'auto', segNameAlign:'left', segNameWeight:'400',
-         segAlign:'justify', segWb:'break-all', segDirInd:'none',
+         segAlign:'justify', segWb:'break-all', segDirInd:'first',
          segQuote:'left', segFit:'ratio', segRatio:'148:210', segScale:'2' },
   guide:true, charTint:false, quoteChar:false, quoteAuto:false, quoteStrip:true, smartQ:false } },
 
