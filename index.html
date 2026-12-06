@@ -12,6 +12,9 @@
   @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css');
   @font-face{font-family:'BookkMyungjo';font-weight:400;font-display:swap;src:url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2302@1.0/BookkMyungjo-Lt.woff2') format('woff2');}
   @font-face{font-family:'BookkMyungjo';font-weight:700;font-display:swap;src:url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2302@1.0/BookkMyungjo-Bd.woff2') format('woff2');}
+  /* 코펍(KoPubWorld) 바탕 라이트 — 한국출판인회의 무료 서체. 굵게 표시한 글자는 같은 서체의 볼드로 */
+  @font-face{font-family:'KoPubBatangLight';font-weight:400;font-display:swap;src:url('https://cdn.jsdelivr.net/npm/font-kopubworld@1.0.3/fonts/KoPubWorld-Batang-Light.woff2') format('woff2');}
+  @font-face{font-family:'KoPubBatangLight';font-weight:700;font-display:swap;src:url('https://cdn.jsdelivr.net/npm/font-kopubworld@1.0.3/fonts/KoPubWorld-Batang-Bold.woff2') format('woff2');}
 
   :root{
     --ui:"Pretendard",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
@@ -436,6 +439,7 @@
           <select id="font">
             <option value='"Pretendard",sans-serif' selected>프리텐다드</option>
             <option value="'BookkMyungjo',serif">부크크 명조</option>
+            <option value="'KoPubBatangLight',serif">코펍 명조 라이트</option>
           </select>
         </div>
         <div class="fld">
@@ -1944,6 +1948,8 @@ $('reset').addEventListener('click', function(){
 load();
 swatches(); segVis(); renderChars(); renderFixed(); renderPresets(); render();
 if(document.fonts && document.fonts.ready){ document.fonts.ready.then(function(){ render(); }); }
+/* 글꼴을 바꾸면 파일이 뒤늦게 도착한다. 도착하면 넘침 경고·크기 표시를 다시 잰다 */
+if(document.fonts && document.fonts.addEventListener){ document.fonts.addEventListener('loadingdone', function(){ render(); }); }
 })();
 </script>
 </body>
