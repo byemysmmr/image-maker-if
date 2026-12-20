@@ -343,6 +343,16 @@
   .p-hb1{background-image:linear-gradient(var(--hl1),var(--hl1));}
   .p-hb2{background-image:linear-gradient(var(--hl2),var(--hl2));}
   .p-hb3{background-image:linear-gradient(var(--hl3),var(--hl3));}
+  /* 밑줄형 형광펜이 진하면 칠해진 아래쪽만 글씨를 흰색으로 (위쪽은 원래 글자색).
+     안쪽 .p-hbi 의 글자 모양대로 위/아래 두 색을 칠한다. 줄이 바뀌어도 줄마다 다시 나눈다 */
+  .hbinv1 .p-hb1>.p-hbi,.hbinv2 .p-hb2>.p-hbi,.hbinv3 .p-hb3>.p-hbi,
+  .hbinv1 .p-hb1>.p-hbi *,.hbinv2 .p-hb2>.p-hbi *,.hbinv3 .p-hb3>.p-hbi *{   /* 안에 든 강조색 글씨도 위쪽은 제 색 */
+    -webkit-box-decoration-break:clone;box-decoration-break:clone;
+    background-image:linear-gradient(to bottom,currentColor calc(100% - var(--hlband,55%)),#fff calc(100% - var(--hlband,55%)));
+    -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;}
+  /* 저장할 땐 html2canvas 가 이 방식을 못 그려서, 보통 글씨로 찍은 뒤 캔버스에서 아래쪽만 흰색으로 바꾼다 */
+  .exporting .p-hbi,.exporting .p-hbi *{background-image:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;
+    -webkit-box-decoration-break:slice!important;box-decoration-break:slice!important;-webkit-text-fill-color:currentColor!important;}
 
   .p-em1{color:var(--em1);}
   .p-em2{color:var(--em2);}
@@ -1381,8 +1391,14 @@ function inline(s){
   MARKS.forEach(function(m, mi){
     t=t.replace(m[0], function(_, x){ return '\uE000'+String.fromCharCode(0xE100+mi)+x+'\uE001'; });
   });
-  return t.replace(/\uE000([\uE100-\uE10F])/g, function(_, c){ return '<span class="'+MARKS[c.charCodeAt(0)-0xE100][1]+'">'; })
-          .replace(/\uE001/g, '</span>');
+  var open=[];   // 어떤 서식을 닫는지 기억해서, 밑줄형 형광펜은 두 겹으로 닫는다
+  return t.replace(/\uE000([\uE100-\uE10F])|\uE001/g, function(_, c){
+    if(c){
+      var cls=MARKS[c.charCodeAt(0)-0xE100][1]; open.push(cls);
+      return /^p-hb/.test(cls) ? '<span class="'+cls+'"><span class="p-hbi">' : '<span class="'+cls+'">';
+    }
+    return /^p-hb/.test(open.pop()||'') ? '</span></span>' : '</span>';
+  });
 }
 /* 이름 칸 대사가 따옴표로 통째로 감싸여 있으면 벗긴다.
    "가."  →  가.          “가.” "나."  →  가. 나.
@@ -1549,7 +1565,9 @@ function render(){
     s.setProperty('--hl'+i, hx);
     // 형광이 진하면 안쪽 글씨를 흰색으로. 둘 중 더 잘 보이는 쪽을 고른다
     var L=lumOf(hx);
-    s.setProperty('--hl'+i+'-ink', contrast(L,1) > contrast(L,bodyL) ? '#ffffff' : 'inherit');
+    var inv=contrast(L,1) > contrast(L,bodyL);
+    s.setProperty('--hl'+i+'-ink', inv ? '#ffffff' : 'inherit');
+    paper.classList.toggle('hbinv'+i, inv);   // 밑줄형도 같은 기준으로 아래쪽만 흰 글씨
     s.setProperty('--em'+i, $('cEm'+i).value);
   });
   s.setProperty('--hlband', (+$('hlBand').value)+'%');
@@ -1689,16 +1707,18 @@ function shoot(cb){
         bak.push([m, m.getAttribute('style')]);
         m.style.setProperty('background-color','transparent','important');
       });
-      var band=(+$('hlBand').value)/100, pcs=getComputedStyle(paper);
+      var band=(+$('hlBand').value)/100, pcs=getComputedStyle(paper), inv=[];
       [].forEach.call(paper.querySelectorAll('.p-hb1,.p-hb2,.p-hb3'), function(m){
         var n=(m.className.match(/p-hb(\d)/)||[0,'1'])[1];
         var col=(pcs.getPropertyValue('--hl'+n)||'').trim() || '#000000';
+        var flip=paper.classList.contains('hbinv'+n);
         var rs=m.getClientRects();
         for(var i=0;i<rs.length;i++){
           var r=rs[i];
-          if(r.width>0 && r.height>0)
-            hl.push({x:r.left-pr.left, y:r.top-pr.top+r.height*(1-band),
-                     w:r.width, h:r.height*band, c:col});
+          if(r.width>0 && r.height>0){
+            var b={x:r.left-pr.left, y:r.top-pr.top+r.height*(1-band), w:r.width, h:r.height*band, c:col};
+            hl.push(b); if(flip) inv.push(b);
+          }
         }
         bak.push([m, m.getAttribute('style')]);
         m.style.setProperty('background-image','none','important');
@@ -1709,6 +1729,14 @@ function shoot(cb){
         width:paper.offsetWidth,height:paper.offsetHeight,scrollX:0,scrollY:0})
       .then(function(txt){
         var k=txt.width/Math.max(1,paper.offsetWidth);
+        if(inv.length){
+          // 글씨만 찍힌 캔버스에서, 진한 밑줄형 형광펜이 칠해질 자리의 글씨를 흰색으로 (글씨 모양·번짐은 그대로)
+          var tx=txt.getContext('2d');
+          tx.save(); tx.setTransform(1,0,0,1,0,0);   // html2canvas 가 남겨 둔 확대·이동을 풀고 픽셀 자리로
+          tx.globalCompositeOperation='source-atop'; tx.fillStyle='#ffffff';
+          inv.forEach(function(r){ tx.fillRect(r.x*k, r.y*k, r.w*k, r.h*k); });
+          tx.restore();
+        }
         var out=document.createElement('canvas');
         out.width=txt.width; out.height=txt.height;
         var ctx=out.getContext('2d');
@@ -1835,6 +1863,23 @@ var FIXED_PRESETS=[
   segs:{ segNameCol:'auto', segNameAlign:'left', segNameWeight:'400',
          segAlign:'justify', segWb:'break-all', segDirInd:'first',
          segQuote:'left', segFit:'ratio', segRatio:'148:210', segScale:'2' },
+  guide:true, charTint:false, quoteChar:false, quoteAuto:false, quoteStrip:true, smartQ:false } },
+
+/* 소설과 같은 글자 설정(크기·줄간격·자간·들여쓰기·양쪽 정렬)을 4:5 종이에 — 프리텐다드
+   900 × 1125px (PNG 2배 = 1800 × 2250) · 좌우 여백 90 · 위아래 85 (대본 프리셋 정도) → 꽉 채우면 25줄
+   글이 짧으면 종이 세로 가운데에 놓인다 */
+{ name:'4:5', data:{
+  v:{ font:'"Pretendard",sans-serif', size:'21', lh:'18', ls:'-1.7', stretch:'100',
+      rowGap:'0', sayGap:'0', dirGap:'0', paraGap:'20', colGap:'32',
+      nameW:'7', dirInd:'22', quoteW:'2', quoteGap:'16',
+      pw:'900', padX:'90', padY:'85', ts:'26', tg:'34', hlBand:'55',
+      cBg:'#ffffff', cBgT:'#ffffff', cFg:'#1f1d1a', cFgT:'#1f1d1a',
+      cName:'#1f1d1a', cNameT:'#1f1d1a', cTr:'#6b665e', cTrT:'#6b665e',
+      cDir:'#1f1d1a', cDirT:'#1f1d1a', cTitle:'#1f1d1a', cTitleT:'#1f1d1a',
+      cQuote:'#cfc9bd', cQuoteT:'#cfc9bd', cQInk:'#1f1d1a', cQInkT:'#1f1d1a' },
+  segs:{ segNameCol:'auto', segNameAlign:'left', segNameWeight:'400',
+         segAlign:'justify', segWb:'break-all', segDirInd:'first',
+         segQuote:'left', segFit:'ratio', segRatio:'4:5', segScale:'2' },
   guide:true, charTint:false, quoteChar:false, quoteAuto:false, quoteStrip:true, smartQ:false } },
 
 { name:'대본', data:{
