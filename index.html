@@ -1899,23 +1899,6 @@ var FIXED_PRESETS=[
          segQuote:'left', segFit:'ratio', segRatio:'4:5', segScale:'2' },
   guide:true, charTint:false, quoteChar:false, quoteAuto:false, quoteStrip:true, smartQ:false } },
 
-/* 4:5와 같은 글자 설정·여백을 가로 940 종이에 — 세로는 글 길이에 맞춤
-   글자 크기 ÷ 종이 가로가 산문(18 ÷ 800)과 같아서 폰에서 산문과 같은 크기로 보인다
-   좌우 여백 90 · 위아래 85 · 비율 고정으로 바꾸면 5:4 (940 × 752, 15줄) */
-{ name:'5:4', data:{
-  v:{ font:'"Pretendard",sans-serif', size:'21', lh:'18', ls:'-1.7', stretch:'100',
-      rowGap:'0', sayGap:'0', dirGap:'0', paraGap:'20', colGap:'32',
-      nameW:'7', dirInd:'22', quoteW:'2', quoteGap:'16',
-      pw:'940', padX:'90', padY:'85', ts:'26', tg:'34', hlBand:'55',
-      cBg:'#ffffff', cBgT:'#ffffff', cFg:'#1f1d1a', cFgT:'#1f1d1a',
-      cName:'#1f1d1a', cNameT:'#1f1d1a', cTr:'#6b665e', cTrT:'#6b665e',
-      cDir:'#1f1d1a', cDirT:'#1f1d1a', cTitle:'#1f1d1a', cTitleT:'#1f1d1a',
-      cQuote:'#cfc9bd', cQuoteT:'#cfc9bd', cQInk:'#1f1d1a', cQInkT:'#1f1d1a' },
-  segs:{ segNameCol:'auto', segNameAlign:'left', segNameWeight:'400',
-         segAlign:'justify', segWb:'break-all', segDirInd:'firstall',
-         segQuote:'left', segFit:'auto', segRatio:'5:4', segScale:'2' },
-  guide:true, charTint:false, quoteChar:false, quoteAuto:false, quoteStrip:true, smartQ:false } },
-
 { name:'대본', data:{
   v:{ font:'"Pretendard",sans-serif', size:'18', lh:'18', ls:'-1.3', stretch:'96',
       rowGap:'2', sayGap:'14', dirGap:'14', paraGap:'24', colGap:'28',
@@ -1931,7 +1914,7 @@ var FIXED_PRESETS=[
   guide:true, charTint:false, quoteChar:false, quoteAuto:false, quoteStrip:true, smartQ:false } },
 
 /* 자주 쓰는 설정 그대로 — 빈 줄만 18 → 8, 둥근 따옴표 켬 */
-{ name:'산문', data:{
+{ name:'1', data:{
   v:{ font:'"Pretendard",sans-serif', size:'18', lh:'18', ls:'-1.3', stretch:'96',
       rowGap:'0', sayGap:'0', dirGap:'0', paraGap:'8', colGap:'28',
       nameW:'7', dirInd:'20', quoteW:'3', quoteGap:'14',
@@ -1943,7 +1926,24 @@ var FIXED_PRESETS=[
   segs:{ segNameCol:'auto', segNameAlign:'left', segNameWeight:'700',
          segAlign:'justify', segWb:'break-all', segDirInd:'firstall',
          segQuote:'left', segFit:'auto', segRatio:'4:5', segScale:'2' },
-  guide:true, charTint:false, quoteChar:false, quoteAuto:false, quoteStrip:true, smartQ:true } }
+  guide:true, charTint:false, quoteChar:false, quoteAuto:false, quoteStrip:true, smartQ:true } },
+
+/* 2 — 4:5와 같은 글자 설정을 가로 940 종이에, 세로는 글 길이에 맞춤
+   글자 크기 ÷ 종이 가로가 1(18 ÷ 800)과 같아서 폰에서 1과 같은 크기로 보인다
+   좌우 여백 100 · 위아래 70 · 비율 고정으로 바꾸면 5:4 (940 × 752) */
+{ name:'2', data:{
+  v:{ font:'"Pretendard",sans-serif', size:'21', lh:'18', ls:'-1.7', stretch:'100',
+      rowGap:'0', sayGap:'0', dirGap:'0', paraGap:'20', colGap:'32',
+      nameW:'7', dirInd:'22', quoteW:'2', quoteGap:'16',
+      pw:'940', padX:'100', padY:'70', ts:'26', tg:'34', hlBand:'55',
+      cBg:'#ffffff', cBgT:'#ffffff', cFg:'#1f1d1a', cFgT:'#1f1d1a',
+      cName:'#1f1d1a', cNameT:'#1f1d1a', cTr:'#6b665e', cTrT:'#6b665e',
+      cDir:'#1f1d1a', cDirT:'#1f1d1a', cTitle:'#1f1d1a', cTitleT:'#1f1d1a',
+      cQuote:'#cfc9bd', cQuoteT:'#cfc9bd', cQInk:'#1f1d1a', cQInkT:'#1f1d1a' },
+  segs:{ segNameCol:'auto', segNameAlign:'left', segNameWeight:'400',
+         segAlign:'justify', segWb:'break-all', segDirInd:'firstall',
+         segQuote:'left', segFit:'auto', segRatio:'5:4', segScale:'2' },
+  guide:true, charTint:false, quoteChar:false, quoteAuto:false, quoteStrip:true, smartQ:false } }
 ];
 function renderFixed(){
   var wrap=$('preFixed'); if(!wrap) return;
