@@ -333,6 +333,8 @@
     color:var(--dir-color,#1a1a1a);text-align:var(--align,left);
     padding-left:var(--dir-pad,0)!important;text-indent:var(--dir-ti,0);}
   .p-dir.col{grid-column:2;padding-left:0!important;}
+  /* '대사도 같이 들여쓰기': 이름 칸을 지문 첫 줄만큼 오른쪽으로 민다. 대사는 둘째 줄도 대사 첫 글자 아래로 꺾인다 */
+  .p-nm{padding-left:var(--nm-pad,0)!important;}
   .p-dir.p-tr{color:var(--tr-color,#666666);}
 
   .p-b{font-weight:700;}
@@ -576,6 +578,8 @@
         <div class="seg seg--wrap seg--half" id="segDirInd">
           <button type="button" data-v="none" aria-pressed="true">없음</button>
           <button type="button" data-v="first" aria-pressed="false">첫 줄만</button>
+          <button type="button" data-v="firstcol" aria-pressed="false">첫 줄만 대사 위치</button>
+          <button type="button" data-v="firstall" aria-pressed="false">대사도 같이 들여쓰기</button>
           <button type="button" data-v="col" aria-pressed="false">대사 칸에 맞춤</button>
           <button type="button" data-v="all" aria-pressed="false">전체</button>
         </div>
@@ -673,6 +677,7 @@
           <button type="button" data-v="3:4" aria-pressed="false">3:4</button>
           <button type="button" data-v="2:3" aria-pressed="false">2:3</button>
           <button type="button" data-v="9:16" aria-pressed="false">9:16</button>
+          <button type="button" data-v="5:4" aria-pressed="false">5:4</button>
           <button type="button" data-v="16:9" aria-pressed="false">16:9</button>
         </div>
       </div>
@@ -787,7 +792,7 @@ var segs={ segNameCol:'auto', segNameAlign:'left', segNameWeight:'700', segAlign
 function segVis(){
   $('fldNameW').style.display=(segs.segNameCol==='fix')?'':'none';
   $('fldRatio').style.display=(segs.segFit==='ratio')?'':'none';
-  $('fldDirInd').style.display=(segs.segDirInd==='first'||segs.segDirInd==='all')?'':'none';
+  $('fldDirInd').style.display=(segs.segDirInd==='first'||segs.segDirInd==='all'||segs.segDirInd==='firstall')?'':'none';
 
 }
 Object.keys(segs).forEach(function(id){
@@ -1542,7 +1547,10 @@ function render(){
   paper.style.letterSpacing=(+$('ls').value)+'px';
 
   var s=paper.style;
-  s.setProperty('--name-col', segs.segNameCol==='fix'?(+$('nameW').value)+'em':'max-content');
+  // '대사도 같이 들여쓰기'면 이름 칸을 들여쓸 만큼 넓히고 이름을 그만큼 오른쪽에 둔다
+  var nmPad=(segs.segDirInd==='firstall')?(+$('dirInd').value):0;
+  s.setProperty('--name-col', segs.segNameCol==='fix'?('calc('+(+$('nameW').value)+'em + '+nmPad+'px)'):'max-content');
+  s.setProperty('--nm-pad', nmPad+'px');
   s.setProperty('--name-align', segs.segNameAlign);
   s.setProperty('--name-weight', segs.segNameWeight);
   s.setProperty('--align', segs.segAlign);
@@ -1552,12 +1560,13 @@ function render(){
   s.setProperty('--dir-color', $('cDir').value);
   var di=+$('dirInd').value;
   s.setProperty('--dir-pad', (segs.segDirInd==='all'?di:0)+'px');
-  s.setProperty('--dir-ti',  (segs.segDirInd==='first'?di:0)+'px');
+  s.setProperty('--dir-ti',  ((segs.segDirInd==='first'||segs.segDirInd==='firstall')?di:0)+'px');
   s.setProperty('--title-color', $('cTitle').value);
   s.setProperty('--title-size', (+$('ts').value)+'px');
   s.setProperty('--title-gap', (+$('tg').value)+'px');
   s.setProperty('--title-font', font);
-  s.setProperty('--wb', segs.segWb);
+  // '글자 단위'는 한글은 글자마다, 영어는 단어째로 꺾는다 (break-all 은 영어 단어 가운데서도 잘라서 normal 로)
+  s.setProperty('--wb', segs.segWb==='break-all' ? 'normal' : segs.segWb);
   s.setProperty('--q-gap', (+$('quoteGap').value)+'px');
   s.setProperty('--q-ink', $('cQInk').value);
   var bodyL=lumOf($('cFg').value);
@@ -1577,6 +1586,13 @@ function render(){
   paper.innerHTML='<div id="sheet">'+
     (title?'<div class="p-title">'+esc(title)+'</div>':'')+
     '<div class="p-script" id="scriptGrid">'+build()+'</div></div>';
+
+  // '첫 줄만 대사 위치': 지문 첫 줄을 대사가 시작하는 자리(이름 칸 + 사이 간격)에서 시작한다
+  if(segs.segDirInd==='firstcol'){
+    var gcs=getComputedStyle($('scriptGrid'));
+    var nameCol=parseFloat((gcs.gridTemplateColumns||'0').split(' ')[0])||0;
+    s.setProperty('--dir-ti', (nameCol+(parseFloat(gcs.columnGap)||0)).toFixed(2)+'px');
+  }
 
   // 장평 — 가로로만 눌러 쓰고, 줄어든 만큼 폭을 늘려 글줄 길이를 유지한다
   var sheet=$('sheet');
@@ -1879,8 +1895,25 @@ var FIXED_PRESETS=[
       cDir:'#1f1d1a', cDirT:'#1f1d1a', cTitle:'#1f1d1a', cTitleT:'#1f1d1a',
       cQuote:'#cfc9bd', cQuoteT:'#cfc9bd', cQInk:'#1f1d1a', cQInkT:'#1f1d1a' },
   segs:{ segNameCol:'auto', segNameAlign:'left', segNameWeight:'400',
-         segAlign:'justify', segWb:'break-all', segDirInd:'first',
+         segAlign:'justify', segWb:'break-all', segDirInd:'firstall',
          segQuote:'left', segFit:'ratio', segRatio:'4:5', segScale:'2' },
+  guide:true, charTint:false, quoteChar:false, quoteAuto:false, quoteStrip:true, smartQ:false } },
+
+/* 4:5 종이를 가로로 눕힌 것 — 글자 설정·여백은 4:5와 똑같이
+   1120 × 896px (PNG 2배 = 2240 × 1792, 가로 크기는 20씩이라 1125 대신 1120) · 좌우 여백 90 · 위아래 85 → 꽉 채우면 19줄
+   글이 짧으면 종이 세로 가운데에 놓인다 */
+{ name:'5:4', data:{
+  v:{ font:'"Pretendard",sans-serif', size:'21', lh:'18', ls:'-1.7', stretch:'100',
+      rowGap:'0', sayGap:'0', dirGap:'0', paraGap:'20', colGap:'32',
+      nameW:'7', dirInd:'22', quoteW:'2', quoteGap:'16',
+      pw:'1120', padX:'90', padY:'85', ts:'26', tg:'34', hlBand:'55',
+      cBg:'#ffffff', cBgT:'#ffffff', cFg:'#1f1d1a', cFgT:'#1f1d1a',
+      cName:'#1f1d1a', cNameT:'#1f1d1a', cTr:'#6b665e', cTrT:'#6b665e',
+      cDir:'#1f1d1a', cDirT:'#1f1d1a', cTitle:'#1f1d1a', cTitleT:'#1f1d1a',
+      cQuote:'#cfc9bd', cQuoteT:'#cfc9bd', cQInk:'#1f1d1a', cQInkT:'#1f1d1a' },
+  segs:{ segNameCol:'auto', segNameAlign:'left', segNameWeight:'400',
+         segAlign:'justify', segWb:'break-all', segDirInd:'firstall',
+         segQuote:'left', segFit:'ratio', segRatio:'5:4', segScale:'2' },
   guide:true, charTint:false, quoteChar:false, quoteAuto:false, quoteStrip:true, smartQ:false } },
 
 { name:'대본', data:{
@@ -1893,7 +1926,7 @@ var FIXED_PRESETS=[
       cDir:'#17171a', cDirT:'#17171a', cTitle:'#17171a', cTitleT:'#17171a',
       cQuote:'#d4d4da', cQuoteT:'#d4d4da', cQInk:'#17171a', cQInkT:'#17171a' },
   segs:{ segNameCol:'auto', segNameAlign:'left', segNameWeight:'700',
-         segAlign:'left', segWb:'keep-all', segDirInd:'none',
+         segAlign:'left', segWb:'keep-all', segDirInd:'firstall',
          segQuote:'left', segFit:'auto', segRatio:'4:5', segScale:'2' },
   guide:true, charTint:false, quoteChar:false, quoteAuto:false, quoteStrip:true, smartQ:false } },
 
@@ -1908,7 +1941,7 @@ var FIXED_PRESETS=[
       cDir:'#1a1a1a', cDirT:'#1a1a1a', cTitle:'#1a1a1a', cTitleT:'#1a1a1a',
       cQuote:'#c8cfc0', cQuoteT:'#c8cfc0', cQInk:'#1a1a1a', cQInkT:'#1a1a1a' },
   segs:{ segNameCol:'auto', segNameAlign:'left', segNameWeight:'700',
-         segAlign:'justify', segWb:'break-all', segDirInd:'first',
+         segAlign:'justify', segWb:'break-all', segDirInd:'firstall',
          segQuote:'left', segFit:'auto', segRatio:'4:5', segScale:'2' },
   guide:true, charTint:false, quoteChar:false, quoteAuto:false, quoteStrip:true, smartQ:true } }
 ];
