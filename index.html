@@ -252,7 +252,7 @@
     .fbar.on{display:grid;}
     .fbar .tool{width:36px;height:34px;}
     .fbar .tools__div{display:none;}
-    .fbar .tool[data-q]{order:1;}
+    .fbar .tool[data-q],.fbar .tool[data-bub]{order:1;}
     .fbar .tool[data-w="++"],.fbar .tool[data-w="^^"],.fbar .tool[data-w="##"],
     .fbar .tool[data-w="!!"],.fbar .tool[data-w="@@"],.fbar .tool[data-w="$$"]{order:2;}
     .fbar .tool[data-clear]{order:3;}
@@ -337,6 +337,44 @@
   .p-nm{padding-left:var(--nm-pad,0)!important;}
   .p-dir.p-tr{color:var(--tr-color,#666666);}
 
+  /* 말풍선 — 꼬리는 ::before(말풍선 색)와 ::after(종이 색으로 깎기)로 그린다. 저장(html2canvas)에서도 같은 모양 */
+  .p-bubs{grid-column:1 / -1;display:flex;flex-direction:column;}
+  .p-bubs.in-col{grid-column:2;}
+  #paper .p-bubs.narrow{width:var(--bub-nar,70%);margin-left:auto;margin-right:auto;}
+  .p-br{display:flex;}
+  #paper .p-bub{position:relative;max-width:var(--bub-w,72%);padding:.42em .8em;border-radius:1.15em;
+    font-size:calc(var(--bub-size,.92) * 1em);line-height:1.35;text-align:var(--bub-ta,left);}
+  .p-bub.l{background:var(--bub-l-bg,#e9e9eb);color:var(--bub-l-fg,#1a1a1a);}
+  .p-bub.r{background:var(--bub-r-bg,#0b84fe);color:var(--bub-r-fg,#ffffff);}
+  .p-bt{position:relative;z-index:1;white-space:pre-wrap;overflow-wrap:break-word;word-break:var(--wb,keep-all);}
+  #paper .p-bt.p-tr{color:inherit;opacity:.72;font-size:.9em;margin-top:.12em;}
+  #paper .p-bn{font-size:calc(var(--bub-size,.92) * 1em);line-height:1.2;padding:0 .8em .22em;}
+  .p-bn span{font-size:.76em;color:var(--tr-color,#666666);}
+  /* 아래 꼬리 (아이폰) — 묶음의 마지막 말풍선에만 */
+  #paper .s-ios .p-bub.r,#paper .s-ios .p-bn.r{margin-right:.42em;}
+  #paper .s-ios .p-bub.l,#paper .s-ios .p-bn.l{margin-left:.42em;}
+  .s-ios .p-bub.z::before,.s-ios .p-bub.z::after{content:"";position:absolute;bottom:0;z-index:0;}
+  .s-ios .p-bub.r.z::before{right:-.42em;width:1.1em;height:1.15em;background:var(--bub-r-bg,#0b84fe);border-bottom-left-radius:.85em .75em;}
+  .s-ios .p-bub.r.z::after{right:-.62em;width:.62em;height:1.2em;background:var(--bub-mask,#fff);border-bottom-left-radius:.55em;}
+  .s-ios .p-bub.l.z::before{left:-.42em;width:1.1em;height:1.15em;background:var(--bub-l-bg,#e9e9eb);border-bottom-right-radius:.85em .75em;}
+  .s-ios .p-bub.l.z::after{left:-.62em;width:.62em;height:1.2em;background:var(--bub-mask,#fff);border-bottom-right-radius:.55em;}
+  /* 위 꼬리 — 묶음의 첫 말풍선에만 */
+  #paper .s-kk .p-bub{border-radius:.8em;}
+  #paper .s-kk .p-bub.r,#paper .s-kk .p-bn.r{margin-right:.5em;}
+  #paper .s-kk .p-bub.l,#paper .s-kk .p-bn.l{margin-left:.5em;}
+  #paper .s-kk .p-bub.r.f{border-top-right-radius:.18em;}
+  #paper .s-kk .p-bub.l.f{border-top-left-radius:.18em;}
+  .s-kk .p-bub.f::before{content:"";position:absolute;top:0;width:0;height:0;z-index:0;}
+  .s-kk .p-bub.r.f::before{right:-.5em;border-top:.7em solid var(--bub-r-bg,#fee500);border-right:.62em solid transparent;}
+  .s-kk .p-bub.l.f::before{left:-.5em;border-top:.7em solid var(--bub-l-bg,#f1f1f1);border-left:.62em solid transparent;}
+  /* 꼬리 없음 — 이어지는 말풍선끼리 붙는 쪽 모서리만 덜 둥글게 */
+  #paper .s-round .p-bub{border-radius:1.25em;}
+  #paper .s-round .p-bub.r:not(.f){border-top-right-radius:.35em;}
+  #paper .s-round .p-bub.r:not(.z){border-bottom-right-radius:.35em;}
+  #paper .s-round .p-bub.l:not(.f){border-top-left-radius:.35em;}
+  #paper .s-round .p-bub.l:not(.z){border-bottom-left-radius:.35em;}
+  #paper .s-sq .p-bub{border-radius:.3em;}
+
   .p-b{font-weight:700;}
   .p-i{font-style:italic;}
   .p-u{text-decoration:underline;text-decoration-thickness:.05em;text-underline-offset:.15em;}
@@ -403,6 +441,8 @@
         <button class="tool" type="button" data-w="**" title="굵게"><b>B</b></button>
         <button class="tool" type="button" data-w="//" title="기울임"><i>I</i></button>
         <button class="tool" type="button" data-w="__" title="밑줄"><u>U</u></button>
+        <button class="tool" type="button" data-bub="l" title="받은 말풍선 (&lt;-)"><svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M6.2 3.5h7.6a3 3 0 0 1 3 3v4.2a3 3 0 0 1-3 3H8.6l-4.4 3v-3.4a3 3 0 0 1-1-2.3V6.5a3 3 0 0 1 3-3Z"/></svg></button>
+        <button class="tool" type="button" data-bub="r" title="보낸 말풍선 (-&gt;)"><svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M13.8 3.5H6.2a3 3 0 0 0-3 3v4.2a3 3 0 0 0 3 3h5.2l4.4 3v-3.4a3 3 0 0 0 1-2.3V6.5a3 3 0 0 0-3-3Z"/></svg></button>
         <button class="tool" type="button" id="btnQuote" title="인용선"><svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M3.5 3.5v13" stroke-width="2.6"/><path d="M8 6h9M8 10h9M8 14h6"/></svg></button>
         <span class="tools__div"></span>
         <button class="tool" type="button" data-w="==" title="형광펜 1"><span class="tool__bar" id="tb1"></span></button>
@@ -451,6 +491,7 @@
         <button class="tab" type="button" role="tab" data-tab="t-col"  aria-selected="false">색</button>
         <button class="tab" type="button" role="tab" data-tab="t-pap"  aria-selected="false">종이</button>
         <button class="tab" type="button" role="tab" data-tab="t-chr"  aria-selected="false">인물</button>
+        <button class="tab" type="button" role="tab" data-tab="t-bub"  aria-selected="false">말풍선</button>
       </nav>
       <div class="tabp" id="t-type" role="tabpanel">
       <div class="row">
@@ -745,6 +786,85 @@
       </label>
       </div>
 
+      <div class="tabp" id="t-bub" role="tabpanel" hidden>
+      <div class="fld">
+        <div class="lab">스타일</div>
+        <div class="chips" id="bubStyles"></div>
+      </div>
+      <div class="fld" style="margin-top:4px">
+        <div class="lab">모양</div>
+        <div class="seg" id="segBubShape">
+          <button type="button" data-v="ios" aria-pressed="true">아래 꼬리</button>
+          <button type="button" data-v="kk" aria-pressed="false">위 꼬리</button>
+          <button type="button" data-v="round" aria-pressed="false">꼬리 없음</button>
+          <button type="button" data-v="sq" aria-pressed="false">네모</button>
+        </div>
+      </div>
+      <div class="fld" style="margin-top:14px">
+        <div class="lab">정렬</div>
+        <div class="seg" id="segBubAlign">
+          <button type="button" data-v="side" aria-pressed="true">방향대로</button>
+          <button type="button" data-v="left" aria-pressed="false">모두 왼쪽</button>
+          <button type="button" data-v="center" aria-pressed="false">모두 가운데</button>
+          <button type="button" data-v="right" aria-pressed="false">모두 오른쪽</button>
+        </div>
+      </div>
+      <div class="fld" style="margin-top:14px">
+        <div class="lab">배치</div>
+        <div class="seg" id="segBubPlace">
+          <button type="button" data-v="full" aria-pressed="true">본문 폭</button>
+          <button type="button" data-v="col" aria-pressed="false">대사 칸</button>
+          <button type="button" data-v="narrow" aria-pressed="false">가운데 좁게</button>
+        </div>
+      </div>
+      <div class="fld" id="fldBubNar" style="margin-top:14px;display:none">
+        <div class="lab">좁힌 폭</div>
+        <div class="step" data-for="bubNar"><b>−</b><span class="n"></span><input type="range" id="bubNar" min="30" max="100" step="5" value="70"><b>+</b></div>
+      </div>
+      <div class="row" style="margin-top:14px">
+        <div class="fld">
+          <div class="lab">최대 너비</div>
+          <div class="step" data-for="bubW"><b>−</b><span class="n"></span><input type="range" id="bubW" min="30" max="100" step="2" value="72"><b>+</b></div>
+        </div>
+        <div class="fld">
+          <div class="lab">글자 크기</div>
+          <div class="step" data-for="bubSize"><b>−</b><span class="n"></span><input type="range" id="bubSize" min="60" max="140" step="2" value="92"><b>+</b></div>
+        </div>
+      </div>
+      <div class="fld" style="margin-top:14px">
+        <div class="lab">말풍선 안 글자</div>
+        <div class="seg" id="segBubText">
+          <button type="button" data-v="left" aria-pressed="true">왼쪽</button>
+          <button type="button" data-v="center" aria-pressed="false">가운데</button>
+        </div>
+      </div>
+      <div class="cgrid" style="margin-top:14px">
+        <div class="c"><label>받은 말풍선</label><div class="c__box"><input type="color" id="cBubL" value="#e9e9eb"><input class="c__hex" type="text" id="cBubLT" value="#e9e9eb"></div></div>
+        <div class="c"><label>받은 글자</label><div class="c__box"><input type="color" id="cBubLF" value="#1a1a1a"><input class="c__hex" type="text" id="cBubLFT" value="#1a1a1a"></div></div>
+        <div class="c"><label>보낸 말풍선</label><div class="c__box"><input type="color" id="cBubR" value="#0b84fe"><input class="c__hex" type="text" id="cBubRT" value="#0b84fe"></div></div>
+        <div class="c"><label>보낸 글자</label><div class="c__box"><input type="color" id="cBubRF" value="#ffffff"><input class="c__hex" type="text" id="cBubRFT" value="#ffffff"></div></div>
+      </div>
+      <div class="row" style="margin-top:14px">
+        <div class="fld">
+          <div class="lab">같은 쪽끼리</div>
+          <div class="step" data-for="bubSame"><b>−</b><span class="n"></span><input type="range" id="bubSame" min="0" max="30" step="1" value="4"><b>+</b></div>
+        </div>
+        <div class="fld">
+          <div class="lab">쪽이 바뀔 때</div>
+          <div class="step" data-for="bubSwap"><b>−</b><span class="n"></span><input type="range" id="bubSwap" min="0" max="60" step="1" value="14"><b>+</b></div>
+        </div>
+      </div>
+      <div class="fld" style="margin-top:14px">
+        <div class="lab">말풍선 앞뒤</div>
+        <div class="step" data-for="bubPad"><b>−</b><span class="n"></span><input type="range" id="bubPad" min="0" max="80" step="1" value="18"><b>+</b></div>
+      </div>
+      <label class="sw" style="margin-top:14px">
+        <span class="sw__t"><b>이름 보이기</b></span>
+        <input type="checkbox" id="bubName" checked>
+      </label>
+      <p class="hint"><code>&lt;- 받은 문자</code> <code>-&gt; 보낸 문자</code> <code>&lt;- 이름 | 문자</code> · 바로 아랫줄 <code>(번역)</code>은 같은 말풍선 안에 괄호 없이 작은 글씨로 들어가요</p>
+      </div>
+
       <div class="resetrow"><button class="mini mini--danger" id="reset" type="button">모두 처음 상태로</button></div>
     </div>
 
@@ -775,6 +895,8 @@
   <button class="tool" type="button" data-w="@@" title="강조색 2"><span class="tool__dot" id="fd2"></span></button>
   <button class="tool" type="button" data-w="$$" title="강조색 3"><span class="tool__dot" id="fd3"></span></button>
   <span class="tools__div"></span>
+  <button class="tool" type="button" data-bub="l" title="받은 말풍선"><svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M6.2 3.5h7.6a3 3 0 0 1 3 3v4.2a3 3 0 0 1-3 3H8.6l-4.4 3v-3.4a3 3 0 0 1-1-2.3V6.5a3 3 0 0 1 3-3Z"/></svg></button>
+  <button class="tool" type="button" data-bub="r" title="보낸 말풍선"><svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M13.8 3.5H6.2a3 3 0 0 0-3 3v4.2a3 3 0 0 0 3 3h5.2l4.4 3v-3.4a3 3 0 0 0 1-2.3V6.5a3 3 0 0 0-3-3Z"/></svg></button>
   <button class="tool" type="button" data-q="1" title="인용선"><svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M3.5 3.5v13" stroke-width="2.6"/><path d="M8 6h9M8 10h9M8 14h6"/></svg></button>
   <button class="tool" type="button" data-clear="1" title="서식 지우기"><svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 15.5H16"/><path d="M11.8 4.2 4.5 11.5a1.4 1.4 0 0 0 0 2l1.8 1.8h3.4l6.3-6.3a1.4 1.4 0 0 0 0-2l-2.2-2.8a1.4 1.4 0 0 0-2 0Z"/></svg></button>
 </div>
@@ -788,11 +910,13 @@ var paper=$('paper'), src=$('src'), stage=$('stage'), stageIn=$('stageIn');
 
 /* ===================== 세그먼트 ===================== */
 var segs={ segNameCol:'auto', segNameAlign:'left', segNameWeight:'700', segAlign:'left', segWb:'keep-all',
-           segDirInd:'none', segQuote:'left', segFit:'auto', segRatio:'4:5', segScale:'2' };
+           segDirInd:'none', segQuote:'left', segFit:'auto', segRatio:'4:5', segScale:'2',
+           segBubShape:'ios', segBubAlign:'side', segBubPlace:'full', segBubText:'left' };
 function segVis(){
   $('fldNameW').style.display=(segs.segNameCol==='fix')?'':'none';
   $('fldRatio').style.display=(segs.segFit==='ratio')?'':'none';
   $('fldDirInd').style.display=(segs.segDirInd==='first'||segs.segDirInd==='all'||segs.segDirInd==='firstall')?'':'none';
+  $('fldBubNar').style.display=(segs.segBubPlace==='narrow')?'':'none';
 
 }
 Object.keys(segs).forEach(function(id){
@@ -809,9 +933,10 @@ Object.keys(segs).forEach(function(id){
 
 /* ===================== 스테퍼 ===================== */
 var STEP_IDS=['size','ls','lh','stretch','rowGap','sayGap','dirGap','paraGap','colGap','nameW','dirInd','quoteW','quoteGap','hlBand',
-              'pw','padX','padY','ts','tg'];
+              'pw','padX','padY','ts','tg','bubNar','bubW','bubSize','bubSame','bubSwap','bubPad'];
 var UNITS={size:'px',ls:'',lh:'',stretch:'%',rowGap:'px',sayGap:'px',dirGap:'px',paraGap:'px',
-           colGap:'px',nameW:'',dirInd:'px',quoteW:'px',quoteGap:'px',pw:'px',padX:'px',padY:'px',ts:'px',tg:'px',hlBand:'%'};
+           colGap:'px',nameW:'',dirInd:'px',quoteW:'px',quoteGap:'px',pw:'px',padX:'px',padY:'px',ts:'px',tg:'px',hlBand:'%',
+           bubNar:'%',bubW:'%',bubSize:'%',bubSame:'px',bubSwap:'px',bubPad:'px'};
 function shown(id){
   var v=parseFloat($(id).value);
   if(id==='lh') return (v/10).toFixed(1);
@@ -926,6 +1051,7 @@ function swatches(){
 linkColor('cQuote','cQuoteT');
 linkColor('cQInk','cQInkT');
 linkColor('chColor','chColorT');
+['cBubL','cBubLF','cBubR','cBubRF'].forEach(function(k){ linkColor(k, k+'T'); });
 
 /* ===================== 서식 툴바 ===================== */
 function wrapSel(m){
@@ -1056,6 +1182,11 @@ function unquoteArr(a){
   }
   return trimArr(out);
 }
+function unbracketArr(a){
+  var t=trimArr(a);
+  if(t.length && BR_O.indexOf(t[0].c)>=0){ t=t.slice(1); if(t.length && BR_C.indexOf(t[t.length-1].c)>=0) t=t.slice(0,-1); }
+  return trimArr(t);
+}
 function marksArr(a, dead){
   MARKS.forEach(function(mk, mi){
     var str=a.map(function(o){ return o.c; }).join('');
@@ -1075,6 +1206,7 @@ function rowMap(r, el){
   for(var k=0;k<r.raw.length;k++){ var ch=r.raw.charAt(k); if(!PH_RE.test(ch)) a.push({c:ch, i:r.from+k, m:0}); PH_RE.lastIndex=0; }
   if(r.trim) a=trimArr(a);
   if(r.uq) a=unquoteArr(a);
+  if(r.ub) a=unbracketArr(a);
   if($('smartQ') && $('smartQ').checked){   // 그리는 쪽과 같은 순서: 둥근 따옴표 → 서식 기호
     var sq=smartq(a.map(function(o){ return o.c; }).join(''));
     if(sq.length===a.length) a=a.map(function(o,k){ return {c:sq.charAt(k), i:o.i, m:0}; });
@@ -1214,7 +1346,7 @@ function rowWrite(mp, sets){
   }
   closeTo(0);
   // 다시 읽어서 보이는 글자·서식이 의도와 같을 때만 쓴다 (원문에 원래 있던 ** 같은 글자와 엉키는 경우 대비)
-  var back=rowMap({raw:out, from:r.from, trim:r.trim, uq:r.uq}, null);
+  var back=rowMap({raw:out, from:r.from, trim:r.trim, uq:r.uq, ub:r.ub}, null);
   if(!back || back.plain!==mp.plain) return null;
   for(var k3=0;k3<n;k3++) if(back.sets[k3]!==W[k3]) return null;
   return out;
@@ -1248,10 +1380,10 @@ function viewApply(kind, m){
     });
     render(); save();
     if(failed) toast('원문에 서식 기호와 같은 글자가 있어 일부 줄은 왼쪽에서 직접 고쳐 주세요');
-  } else if(kind==='quote'){
+  } else if(kind==='quote' || kind==='bub'){
     var lo=Math.min.apply(null, segs.map(function(g){ return g.s; })),
         hi=Math.max.apply(null, segs.map(function(g){ return g.e; }));
-    toggleQuoteRange(lo, hi, true);
+    if(kind==='quote') toggleQuoteRange(lo, hi, true); else toggleBubRange(lo, hi, m, true);
   }
   restoreView(segs);   // 보이는 글자는 그대로라 같은 자리를 다시 골라 둔다
 }
@@ -1334,6 +1466,35 @@ $('chName').addEventListener('keydown', function(e){ if(e.key==='Enter'){ e.prev
 $('charTint').addEventListener('change', function(){ render(); save(); });
 $('quoteChar').addEventListener('change', function(){ render(); save(); });
 $('quoteAuto').addEventListener('change', function(){ render(); save(); });
+
+// 고른 줄 앞에 <- / -> 를 붙이거나 뗀다. 다른 방향이 붙어 있으면 바꾼다. (번역) 줄은 앞 말풍선에 들어가므로 건너뛴다
+var BUB_RE=/^(\s*)(<-|->)\s?/;
+function toggleBubRange(a, b, side, quiet){
+  var v=src.value, mk=side==='l'?'<-':'->';
+  var ls=v.lastIndexOf('\n', a-1)+1;
+  var le=v.indexOf('\n', b); if(le===-1) le=v.length;
+  var lines=v.slice(ls,le).split('\n');
+  var skip=function(l){ return l.trim()==='' || /^\s*[(（[［{]/.test(l); };
+  var on=lines.every(function(l){ if(skip(l)) return true; var m=l.match(BUB_RE); return !!m && m[2]===mk; });
+  var out=lines.map(function(l){
+    if(on) return l.replace(BUB_RE,'$1');
+    if(skip(l)) return l;
+    return BUB_RE.test(l) ? l.replace(BUB_RE,'$1'+mk+' ') : l.replace(/^(\s*)/,'$1'+mk+' ');
+  }).join('\n');
+  if(!quiet) src.focus();
+  src.setRangeText(out, ls, le, 'end');
+  if(!quiet) src.setSelectionRange(ls, ls+out.length);
+  render(); save();
+}
+document.querySelectorAll('.tool[data-bub]').forEach(function(btn){
+  btn.addEventListener('mousedown', function(e){ e.preventDefault(); });
+  btn.addEventListener('click', function(){
+    var side=btn.getAttribute('data-bub');
+    if(viewOn()){ viewApply('bub', side); return; }
+    toggleBubRange(src.selectionStart, src.selectionEnd, side, false);
+    if(btn.closest('.fbar')) placeBar();
+  });
+});
 
 // 고른 줄 앞에 > 를 붙이거나 뗀다
 $('btnQuote').addEventListener('mousedown', function(e){ e.preventDefault(); });
@@ -1419,16 +1580,36 @@ function unquote(s){
   t=t.replace(/["\u201D\u300D\u300F]\s+["\u201C\u300C\u300E]/g,' ');
   return t.trim();
 }
+/* 말풍선 안에서는 괄호로 감싼 줄을 괄호 없이 (작은 글씨로) 보여 준다 */
+var BR_O='(\uFF08[\uFF3B{', BR_C=')\uFF09]\uFF3D}';
+function unbracket(s){
+  var t=String(s).trim();
+  if(t && BR_O.indexOf(t.charAt(0))>=0){ t=t.slice(1); if(t && BR_C.indexOf(t.charAt(t.length-1))>=0) t=t.slice(0,-1); }
+  return t.trim();
+}
+function wrappedInBr(s){ var t=String(s).trim(); return t.length>=2 && BR_O.indexOf(t.charAt(0))>=0 && BR_C.indexOf(t.charAt(t.length-1))>=0; }
 function parse(text){
   var lines=String(text).replace(/\r\n/g,'\n').split('\n');
   var unq=$('quoteStrip') && $('quoteStrip').checked;
-  var out=[], prevKind=null, lastChar=null, at=0;
+  var out=[], prevKind=null, lastChar=null, lastSide='l', at=0;
   /* 미리보기에서 드래그한 글자를 원문 자리로 되돌리려고, 줄마다
      raw: 원문에서 잘라 온 꼬리, from: 그 꼬리의 원문 위치,
      trim: 앞뒤 공백을 잘랐는지, uq: 따옴표를 벗겼는지 를 남긴다 */
   lines.forEach(function(raw){
     var ls=at; at+=raw.length+1;
     if(raw.trim()===''){ out.push({t:'gap'}); prevKind=null; lastChar=null; return; }
+
+    // 말풍선: <- 받은 / -> 보낸, 앞에 '이름 |' 를 붙이면 이름도
+    var bm=raw.match(/^(\s*)(<-|->)\s?([\s\S]*)$/);
+    if(bm){
+      var side=bm[2]==='<-'?'l':'r', rest=bm[3], bname='', bc=null;
+      var bn=rest.match(/^([^|\t]{1,24}?)\s*(?:\||\t)\s*([\s\S]*)$/);
+      if(bn){ bname=bn[1].trim(); bc=charByKey(bname); rest=bn[2]; }
+      var wb=wrappedInBr(rest);   // -> (괄호로 감싼 말) 도 괄호 없이 작은 글씨
+      out.push({t:'bub', side:side, name:bc?bc.name:bname, color:bc?bc.color:null, text:wb?unbracket(rest):rest.trim(), tr:wb, ub:wb,
+                raw:rest, from:ls+raw.length-rest.length, trim:true, uq:false});
+      prevKind='bub'; lastSide=side; return;
+    }
 
     var qm=raw.match(/^\s*>\s?([\s\S]*)$/);
     if(qm){
@@ -1451,6 +1632,10 @@ function parse(text){
     // (지문 다음 줄도 계속 지문이라 문단이 대사 칸으로 밀려나지 않는다)
     var body=raw.trim();
     var isTr=/^[(（[［{]/.test(body);
+    if(prevKind==='bub' && isTr){   // 말풍선 바로 아래 (번역)은 그 말풍선 안에
+      out.push({t:'bub', sub:true, side:lastSide, text:unbracket(body), tr:true, ub:true, raw:raw, from:ls, trim:true, uq:false});
+      return;
+    }
     if(prevKind==='say'){
       out.push({t:'say', name:'', text:(unq&&!isTr)?unquote(body):body, tr:isTr, color:lastChar?lastChar.color:null,
                 raw:raw, from:ls, trim:true, uq:!!(unq&&!isTr)});
@@ -1476,11 +1661,17 @@ function build(){
   var qAuto=$('quoteAuto').checked;
   function qStyle(color){ return ' style="border-'+qPos+':'+qW+'px solid '+(color||qBase)+'"'; }
   function sp(h){ return h>0 ? '<div class="p-sp" style="height:'+h+'px"></div>' : ''; }
+  var bo={ shape:segs.segBubShape, align:segs.segBubAlign, place:segs.segBubPlace,
+           same:+$('bubSame').value, swap:+$('bubSwap').value, pad:+$('bubPad').value, name:$('bubName').checked };
 
   // 이름 있는 대사로 시작해, 이름 없는 줄(번역·이어지는 줄)까지 한 묶음으로 만든다
   var blocks=[], cur=null;
   rows.forEach(function(r){
     if(r.t==='gap' || r.t==='dir'){ cur=null; blocks.push({k:r.t, r:r}); return; }
+    if(r.t==='bub'){
+      if(cur && cur.k==='bub'){ cur.rows.push(r); return; }
+      cur={k:'bub', rows:[r]}; blocks.push(cur); return;
+    }
     if(r.t==='q'){
       if(cur && cur.k==='q'){ cur.lines.push(r); return; }
       cur={k:'q', lines:[r]}; blocks.push(cur); return;
@@ -1493,11 +1684,13 @@ function build(){
   blocks.forEach(function(b){
     if(b.k==='gap'){ html+=sp(paraGap); prev='gap'; return; }
     if(prev!==null && prev!=='gap'){
+      if(b.k==='bub' || prev==='bub') html+=sp(bo.pad);
       // 이름 없이 쓴 대사 바로 밑의 (번역) 줄은 이름 있는 대사와 똑같이 붙인다
-      if(b.k==='dir' && b.r.tr && prev==='dir') html+=sp(rowGap);
+      else if(b.k==='dir' && b.r.tr && prev==='dir') html+=sp(rowGap);
       else if(b.k==='dir' || prev==='dir') html+=sp(dirGap);
       else html+=sp(sayGap);
     }
+    if(b.k==='bub'){ html+=bubHtml(b, bo); prev='bub'; return; }
     if(b.k==='dir'){ html+='<div class="p-dir'+dirCls+(b.r.tr?' p-tr':'')+'" data-r="'+b.r.i+'">'+inline(b.r.text)+'</div>'; prev='dir'; return; }
 
     if(b.k==='q'){
@@ -1525,6 +1718,35 @@ function build(){
     prev='say';
   });
   return html;
+}
+/* 말풍선 묶음: 같은 쪽·같은 이름이 이어지면 한 무리. 아래 꼬리는 무리의 마지막, 위 꼬리는 첫 말풍선에 */
+function bubHtml(b, o){
+  var bubs=[];
+  b.rows.forEach(function(r){
+    if(r.sub && bubs.length){ bubs[bubs.length-1].lines.push(r); return; }
+    var pv=bubs[bubs.length-1], nm=r.name||'', col=r.color;
+    // 이름을 안 적은 말풍선은 바로 앞 같은 쪽 말풍선의 무리에 이어진다
+    if(!nm && pv && pv.side===r.side){ nm=pv.name; col=pv.color; }
+    bubs.push({side:r.side, name:nm, color:col, lines:[r]});
+  });
+  var h='<div class="p-bubs s-'+o.shape+(o.place==='col'?' in-col':o.place==='narrow'?' narrow':'')+'">';
+  bubs.forEach(function(u,i){
+    var pv=bubs[i-1], nx=bubs[i+1];
+    var first=!pv || pv.side!==u.side || pv.name!==u.name;
+    var last=!nx || nx.side!==u.side || nx.name!==u.name;
+    var gap=i===0 ? 0 : (first ? o.swap : o.same);
+    var al=o.align==='side' ? (u.side==='l'?'left':'right') : o.align;
+    var jc=al==='left'?'flex-start':al==='center'?'center':'flex-end';
+    if(first && u.name && o.name){
+      h+='<div class="p-bn '+u.side+'" style="text-align:'+al+(gap?';margin-top:'+gap+'px':'')+'"><span'+(u.color?' style="color:'+u.color+'"':'')+'>'+esc(u.name)+'</span></div>';
+      gap=0;
+    }
+    h+='<div class="p-br" style="justify-content:'+jc+(gap?';margin-top:'+gap+'px':'')+'">';
+    h+='<div class="p-bub '+u.side+(first?' f':'')+(last?' z':'')+'">';
+    u.lines.forEach(function(l){ h+='<div class="p-bt'+(l.tr?' p-tr':'')+'" data-r="'+l.i+'">'+inline(l.text)+'</div>'; });
+    h+='</div></div>';
+  });
+  return h+'</div>';
 }
 function counts(){
   var rows=parse(src.value), s='';
@@ -1581,6 +1803,11 @@ function render(){
     s.setProperty('--em'+i, $('cEm'+i).value);
   });
   s.setProperty('--hlband', (+$('hlBand').value)+'%');
+  s.setProperty('--bub-l-bg', $('cBubL').value); s.setProperty('--bub-l-fg', $('cBubLF').value);
+  s.setProperty('--bub-r-bg', $('cBubR').value); s.setProperty('--bub-r-fg', $('cBubRF').value);
+  s.setProperty('--bub-mask', $('cBg').value);   // 아래 꼬리의 안쪽을 종이 색으로 깎는다
+  s.setProperty('--bub-w', (+$('bubW').value)+'%'); s.setProperty('--bub-nar', (+$('bubNar').value)+'%');
+  s.setProperty('--bub-size', String(+$('bubSize').value/100)); s.setProperty('--bub-ta', segs.segBubText);
 
   var title=$('title').value.trim();
   paper.innerHTML='<div id="sheet">'+
@@ -1714,7 +1941,9 @@ function shoot(cb){
          브라우저는 글자 높이만큼만 칠하므로 행간이 넓으면 저장본이 달라진다.
          그래서 형광펜 자리를 미리 재 두고, 저장할 때 캔버스에 직접 칠한다. */
       var pr=paper.getBoundingClientRect(), hl=[];
+      // 말풍선 안의 형광펜은 따로 칠하면 말풍선 바탕에 가려지므로 html2canvas 가 그대로 그리게 둔다
       [].forEach.call(paper.querySelectorAll('.p-hl1,.p-hl2,.p-hl3'), function(m){
+        if(m.closest('.p-bub')) return;
         var col=getComputedStyle(m).backgroundColor, rs=m.getClientRects();
         for(var i=0;i<rs.length;i++){
           var r=rs[i];
@@ -1726,6 +1955,7 @@ function shoot(cb){
       });
       var band=(+$('hlBand').value)/100, pcs=getComputedStyle(paper), inv=[];
       [].forEach.call(paper.querySelectorAll('.p-hb1,.p-hb2,.p-hb3'), function(m){
+        if(m.closest('.p-bub')) return;
         var n=(m.className.match(/p-hb(\d)/)||[0,'1'])[1];
         var col=(pcs.getPropertyValue('--hl'+n)||'').trim() || '#000000';
         var flip=paper.classList.contains('hbinv'+n);
@@ -1815,7 +2045,8 @@ var KEY='logmaker-v4', PRE_KEY='geuk-presets-v3';
 var IDS=['title','font','size','ls','lh','stretch','rowGap','sayGap','dirGap','paraGap','colGap','nameW','hlBand',
          'dirInd','quoteW','quoteGap','pw','padX','padY','ts','tg','cQuote','cQuoteT','cQInk','cQInkT',
          'cBg','cBgT','cFg','cFgT','cName','cNameT','cTr','cTrT','cDir','cDirT','cTitle','cTitleT',
-         'cHl1','cHl1T','cHl2','cHl2T','cHl3','cHl3T','cEm1','cEm1T','cEm2','cEm2T','cEm3','cEm3T'];
+         'cHl1','cHl1T','cHl2','cHl2T','cHl3','cHl3T','cEm1','cEm1T','cEm2','cEm2T','cEm3','cEm3T',
+         'bubNar','bubW','bubSize','bubSame','bubSwap','bubPad','cBubL','cBubLT','cBubLF','cBubLFT','cBubR','cBubRT','cBubRF','cBubRFT'];
 var PRE_IDS=IDS.filter(function(x){ return x!=='title'; });
 var loading=false;
 
@@ -1823,7 +2054,7 @@ function grab(ids){
   var v={}; ids.forEach(function(id){ var e=$(id); if(e) v[id]=e.value; });
   return { v:v, segs:JSON.parse(JSON.stringify(segs)),
            guide:$('guide').checked, charTint:$('charTint').checked, quoteChar:$('quoteChar').checked, quoteAuto:$('quoteAuto').checked,
-           quoteStrip:$('quoteStrip').checked, smartQ:$('smartQ').checked };
+           quoteStrip:$('quoteStrip').checked, smartQ:$('smartQ').checked, bubName:$('bubName').checked };
 }
 function apply(d, ids){
   loading=true;
@@ -1836,6 +2067,7 @@ function apply(d, ids){
     if(typeof d.quoteAuto==='boolean') $('quoteAuto').checked=d.quoteAuto;
     if(typeof d.quoteStrip==='boolean') $('quoteStrip').checked=d.quoteStrip;
     if(typeof d.smartQ==='boolean') $('smartQ').checked=d.smartQ;
+    if(typeof d.bubName==='boolean') $('bubName').checked=d.bubName;
     if(segs.segQuote!=='left' && segs.segQuote!=='right') segs.segQuote='left';
     Object.keys(segs).forEach(function(id){
       var seg=$(id); if(!seg) return;
@@ -1882,14 +2114,14 @@ var FIXED_PRESETS=[
          segQuote:'left', segFit:'ratio', segRatio:'148:210', segScale:'2' },
   guide:true, charTint:false, quoteChar:false, quoteAuto:false, quoteStrip:true, smartQ:false } },
 
-/* 소설과 같은 글자 설정(크기·줄간격·자간·들여쓰기·양쪽 정렬)을 4:5 종이에 — 프리텐다드
-   900 × 1125px (PNG 2배 = 1800 × 2250) · 좌우 여백 90 · 위아래 85 (대본 프리셋 정도) → 꽉 채우면 25줄
+/* 4:5 종이 — 프리텐다드 · 줄간격·자간·들여쓰기·양쪽 정렬은 소설과 같고, 글자 크기·여백은 넉넉하게
+   900 × 1125px (PNG 2배 = 1800 × 2250) · 글자 23 · 좌우 여백 120 · 위아래 120
    글이 짧으면 종이 세로 가운데에 놓인다 */
 { name:'4:5', data:{
-  v:{ font:'"Pretendard",sans-serif', size:'21', lh:'18', ls:'-1.7', stretch:'100',
+  v:{ font:'"Pretendard",sans-serif', size:'23', lh:'18', ls:'-1.7', stretch:'100',
       rowGap:'0', sayGap:'0', dirGap:'0', paraGap:'20', colGap:'32',
       nameW:'7', dirInd:'22', quoteW:'2', quoteGap:'16',
-      pw:'900', padX:'90', padY:'85', ts:'26', tg:'34', hlBand:'55',
+      pw:'900', padX:'120', padY:'120', ts:'26', tg:'34', hlBand:'55',
       cBg:'#ffffff', cBgT:'#ffffff', cFg:'#1f1d1a', cFgT:'#1f1d1a',
       cName:'#1f1d1a', cNameT:'#1f1d1a', cTr:'#6b665e', cTrT:'#6b665e',
       cDir:'#1f1d1a', cDirT:'#1f1d1a', cTitle:'#1f1d1a', cTitleT:'#1f1d1a',
@@ -1928,7 +2160,7 @@ var FIXED_PRESETS=[
          segQuote:'left', segFit:'auto', segRatio:'4:5', segScale:'2' },
   guide:true, charTint:false, quoteChar:false, quoteAuto:false, quoteStrip:true, smartQ:true } },
 
-/* 2 — 4:5와 같은 글자 설정을 가로 940 종이에, 세로는 글 길이에 맞춤
+/* 2 — 글자 21 · 줄간격·자간·들여쓰기는 소설과 같게, 가로 940 종이에, 세로는 글 길이에 맞춤
    글자 크기 ÷ 종이 가로가 1(18 ÷ 800)과 같아서 폰에서 1과 같은 크기로 보인다
    좌우 여백 100 · 위아래 70 · 비율 고정으로 바꾸면 5:4 (940 × 752) */
 { name:'2', data:{
@@ -1958,6 +2190,30 @@ function renderFixed(){
     wrap.appendChild(chip);
   });
 }
+
+/* 말풍선 스타일: 모양 + 네 가지 색을 한 번에. 고른 뒤에도 하나씩 바꿀 수 있다 */
+var BUB_STYLES=[
+  { name:'아이폰',    shape:'ios',   l:['#e9e9eb','#1a1a1a'], r:['#0b84fe','#ffffff'] },
+  { name:'아이폰 문자', shape:'ios', l:['#e9e9eb','#1a1a1a'], r:['#34c759','#ffffff'] },
+  { name:'일반 문자',  shape:'round', l:['#f1f3f4','#1f1f1f'], r:['#d3e3fd','#0b2a5c'] },
+  { name:'카톡',      shape:'kk',    l:['#f1f1f1','#191919'], r:['#fee500','#191919'] },
+  { name:'흑백',      shape:'round', l:['#ececea','#1a1a1a'], r:['#1f1d1a','#ffffff'] }
+];
+function setColor(id, v){ $(id).value=v; $(id+'T').value=v; }
+function renderBubStyles(){
+  var wrap=$('bubStyles'); wrap.innerHTML='';
+  BUB_STYLES.forEach(function(st){
+    var chip=document.createElement('div'); chip.className='chip chip--fix'; chip.textContent=st.name;
+    chip.addEventListener('click', function(){
+      segs.segBubShape=st.shape;
+      $('segBubShape').querySelectorAll('button').forEach(function(x){ x.setAttribute('aria-pressed', x.getAttribute('data-v')===st.shape?'true':'false'); });
+      setColor('cBubL', st.l[0]); setColor('cBubLF', st.l[1]); setColor('cBubR', st.r[0]); setColor('cBubRF', st.r[1]);
+      render(); save();
+    });
+    wrap.appendChild(chip);
+  });
+}
+$('bubName').addEventListener('change', function(){ render(); save(); });
 
 function renderPresets(){
   var wrap=$('preList'), list=loadPresets(); wrap.innerHTML='';
@@ -2025,7 +2281,7 @@ $('reset').addEventListener('click', function(){
 
 /* ===================== 시작 ===================== */
 load();
-swatches(); segVis(); renderChars(); renderFixed(); renderPresets(); render();
+swatches(); segVis(); renderChars(); renderFixed(); renderPresets(); renderBubStyles(); render();
 if(document.fonts && document.fonts.ready){ document.fonts.ready.then(function(){ render(); }); }
 /* 글꼴을 바꾸면 파일이 뒤늦게 도착한다. 도착하면 넘침 경고·크기 표시를 다시 잰다 */
 if(document.fonts && document.fonts.addEventListener){ document.fonts.addEventListener('loadingdone', function(){ render(); }); }
