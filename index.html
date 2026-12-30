@@ -347,7 +347,7 @@
   .p-bub.l{background:var(--bub-l-bg,#e9e9eb);color:var(--bub-l-fg,#1a1a1a);}
   .p-bub.r{background:var(--bub-r-bg,#0b84fe);color:var(--bub-r-fg,#ffffff);}
   .p-bt{position:relative;z-index:1;white-space:pre-wrap;overflow-wrap:break-word;word-break:var(--wb,keep-all);}
-  #paper .p-bt.p-tr{color:inherit;opacity:.72;font-size:.9em;margin-top:.12em;}
+  #paper .p-bt.p-tr{color:inherit;opacity:.72;font-size:var(--bub-tr,.9em);margin-top:.12em;}
   #paper .p-bn{font-size:calc(var(--bub-size,.92) * 1em);line-height:1.2;padding:0 .8em .22em;}
   .p-bn span{font-size:.76em;color:var(--tr-color,#666666);}
   /* 아래 꼬리 (아이폰) — 묶음의 마지막 말풍선에만 */
@@ -823,13 +823,17 @@
       </div>
       <div class="row" style="margin-top:14px">
         <div class="fld">
-          <div class="lab">최대 너비</div>
-          <div class="step" data-for="bubW"><b>−</b><span class="n"></span><input type="range" id="bubW" min="30" max="100" step="2" value="72"><b>+</b></div>
-        </div>
-        <div class="fld">
           <div class="lab">글자 크기</div>
           <div class="step" data-for="bubSize"><b>−</b><span class="n"></span><input type="range" id="bubSize" min="60" max="140" step="2" value="92"><b>+</b></div>
         </div>
+        <div class="fld">
+          <div class="lab">괄호 글자 크기</div>
+          <div class="step" data-for="bubTr"><b>−</b><span class="n"></span><input type="range" id="bubTr" min="50" max="120" step="2" value="90"><b>+</b></div>
+        </div>
+      </div>
+      <div class="fld" style="margin-top:14px">
+        <div class="lab">최대 너비</div>
+        <div class="step" data-for="bubW"><b>−</b><span class="n"></span><input type="range" id="bubW" min="30" max="100" step="2" value="72"><b>+</b></div>
       </div>
       <div class="fld" style="margin-top:14px">
         <div class="lab">말풍선 안 글자</div>
@@ -933,10 +937,10 @@ Object.keys(segs).forEach(function(id){
 
 /* ===================== 스테퍼 ===================== */
 var STEP_IDS=['size','ls','lh','stretch','rowGap','sayGap','dirGap','paraGap','colGap','nameW','dirInd','quoteW','quoteGap','hlBand',
-              'pw','padX','padY','ts','tg','bubNar','bubW','bubSize','bubSame','bubSwap','bubPad'];
+              'pw','padX','padY','ts','tg','bubNar','bubW','bubSize','bubTr','bubSame','bubSwap','bubPad'];
 var UNITS={size:'px',ls:'',lh:'',stretch:'%',rowGap:'px',sayGap:'px',dirGap:'px',paraGap:'px',
            colGap:'px',nameW:'',dirInd:'px',quoteW:'px',quoteGap:'px',pw:'px',padX:'px',padY:'px',ts:'px',tg:'px',hlBand:'%',
-           bubNar:'%',bubW:'%',bubSize:'%',bubSame:'px',bubSwap:'px',bubPad:'px'};
+           bubNar:'%',bubW:'%',bubSize:'%',bubTr:'%',bubSame:'px',bubSwap:'px',bubPad:'px'};
 function shown(id){
   var v=parseFloat($(id).value);
   if(id==='lh') return (v/10).toFixed(1);
@@ -1807,7 +1811,7 @@ function render(){
   s.setProperty('--bub-r-bg', $('cBubR').value); s.setProperty('--bub-r-fg', $('cBubRF').value);
   s.setProperty('--bub-mask', $('cBg').value);   // 아래 꼬리의 안쪽을 종이 색으로 깎는다
   s.setProperty('--bub-w', (+$('bubW').value)+'%'); s.setProperty('--bub-nar', (+$('bubNar').value)+'%');
-  s.setProperty('--bub-size', String(+$('bubSize').value/100)); s.setProperty('--bub-ta', segs.segBubText);
+  s.setProperty('--bub-size', String(+$('bubSize').value/100)); s.setProperty('--bub-tr', (+$('bubTr').value/100)+'em'); s.setProperty('--bub-ta', segs.segBubText);
 
   var title=$('title').value.trim();
   paper.innerHTML='<div id="sheet">'+
@@ -2046,7 +2050,7 @@ var IDS=['title','font','size','ls','lh','stretch','rowGap','sayGap','dirGap','p
          'dirInd','quoteW','quoteGap','pw','padX','padY','ts','tg','cQuote','cQuoteT','cQInk','cQInkT',
          'cBg','cBgT','cFg','cFgT','cName','cNameT','cTr','cTrT','cDir','cDirT','cTitle','cTitleT',
          'cHl1','cHl1T','cHl2','cHl2T','cHl3','cHl3T','cEm1','cEm1T','cEm2','cEm2T','cEm3','cEm3T',
-         'bubNar','bubW','bubSize','bubSame','bubSwap','bubPad','cBubL','cBubLT','cBubLF','cBubLFT','cBubR','cBubRT','cBubRF','cBubRFT'];
+         'bubNar','bubW','bubSize','bubTr','bubSame','bubSwap','bubPad','cBubL','cBubLT','cBubLF','cBubLFT','cBubR','cBubRT','cBubRF','cBubRFT'];
 var PRE_IDS=IDS.filter(function(x){ return x!=='title'; });
 var loading=false;
 
