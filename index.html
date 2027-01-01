@@ -43,7 +43,7 @@
   .top{display:flex;align-items:center;gap:8px;height:var(--head-h);flex:none;padding:0 18px;background:var(--panel);border-bottom:1px solid var(--line);}
   .top .view__meta{margin-left:auto;margin-right:8px;}
   .top .act{flex:none;height:36px;padding:0 18px;}
-  .app{display:grid;grid-template-columns:minmax(400px,470px) 1fr;flex:1;min-height:0;overflow:hidden;}
+  .app{display:grid;grid-template-columns:minmax(400px,min(570px,40vw)) 1fr;flex:1;min-height:0;overflow:hidden;}
   .edit{display:flex;flex-direction:column;min-width:0;min-height:0;background:var(--panel);border-right:1px solid var(--line);}
 
   .head{display:flex;align-items:center;gap:10px;height:var(--head-h);flex:none;padding:0 18px;border-bottom:1px solid var(--line);}
@@ -348,6 +348,8 @@
   .p-bub.r{background:var(--bub-r-bg,#0b84fe);color:var(--bub-r-fg,#ffffff);}
   .p-bt{position:relative;z-index:1;white-space:pre-wrap;overflow-wrap:break-word;word-break:var(--wb,keep-all);}
   #paper .p-bt.p-tr{color:inherit;opacity:.72;font-size:var(--bub-tr,.9em);margin-top:.12em;}
+  #paper .p-bt.p-trk{font-size:1em;}   /* 말풍선 괄호 그대로: 크기는 본문과 같게 */
+  #paper .p-trs{font-size:var(--tr-size,.86em);}   /* 괄호 줄을 작은 글씨로 */
   #paper .p-bn{font-size:calc(var(--bub-size,.92) * 1em);line-height:1.2;padding:0 .8em .22em;}
   .p-bn span{font-size:.76em;color:var(--tr-color,#666666);}
   /* 아래 꼬리 (아이폰) — 묶음의 마지막 말풍선에만 */
@@ -537,6 +539,17 @@
           <button type="button" data-v="keep-all" aria-pressed="true">단어 단위</button>
           <button type="button" data-v="break-all" aria-pressed="false">글자 단위</button>
         </div>
+      </div>
+      <div class="fld" style="margin-top:14px">
+        <div class="lab">괄호 줄</div>
+        <div class="seg" id="segTrMode">
+          <button type="button" data-v="keep" aria-pressed="true">괄호 그대로</button>
+          <button type="button" data-v="small" aria-pressed="false">작은 글씨로</button>
+        </div>
+      </div>
+      <div class="fld" id="fldTrSize" style="margin-top:14px;display:none">
+        <div class="lab">작은 글씨 크기</div>
+        <div class="step" data-for="trSize"><b>−</b><span class="n"></span><input type="range" id="trSize" min="50" max="100" step="2" value="86"><b>+</b></div>
       </div>
       <label class="sw" style="margin-top:14px">
         <span class="sw__t"><b>둥근 따옴표</b><span><code>"</code> <code>'</code> 를 <code>“ ”</code> <code>‘ ’</code> 로 바꿔 보여 줍니다. 적어 둔 글은 그대로예요</span></span>
@@ -821,12 +834,19 @@
         <div class="lab">좁힌 폭</div>
         <div class="step" data-for="bubNar"><b>−</b><span class="n"></span><input type="range" id="bubNar" min="30" max="100" step="5" value="70"><b>+</b></div>
       </div>
+      <div class="fld" style="margin-top:14px">
+        <div class="lab">괄호 줄</div>
+        <div class="seg" id="segBubTrMode">
+          <button type="button" data-v="small" aria-pressed="true">작은 글씨로</button>
+          <button type="button" data-v="keep" aria-pressed="false">괄호 그대로</button>
+        </div>
+      </div>
       <div class="row" style="margin-top:14px">
         <div class="fld">
           <div class="lab">글자 크기</div>
           <div class="step" data-for="bubSize"><b>−</b><span class="n"></span><input type="range" id="bubSize" min="60" max="140" step="2" value="92"><b>+</b></div>
         </div>
-        <div class="fld">
+        <div class="fld" id="fldBubTr">
           <div class="lab">괄호 글자 크기</div>
           <div class="step" data-for="bubTr"><b>−</b><span class="n"></span><input type="range" id="bubTr" min="50" max="120" step="2" value="90"><b>+</b></div>
         </div>
@@ -866,7 +886,7 @@
         <span class="sw__t"><b>이름 보이기</b></span>
         <input type="checkbox" id="bubName" checked>
       </label>
-      <p class="hint"><code>&lt;- 받은 문자</code> <code>-&gt; 보낸 문자</code> <code>&lt;- 이름 | 문자</code> · 바로 아랫줄 <code>(번역)</code>은 같은 말풍선 안에 괄호 없이 작은 글씨로 들어가요</p>
+      <p class="hint"><code>&lt;- 받은 문자</code> <code>-&gt; 보낸 문자</code> <code>&lt;- 이름 | 문자</code> · 바로 아랫줄 <code>(번역)</code>은 같은 말풍선 안에 들어가요</p>
       </div>
 
       <div class="resetrow"><button class="mini mini--danger" id="reset" type="button">모두 처음 상태로</button></div>
@@ -915,12 +935,15 @@ var paper=$('paper'), src=$('src'), stage=$('stage'), stageIn=$('stageIn');
 /* ===================== 세그먼트 ===================== */
 var segs={ segNameCol:'auto', segNameAlign:'left', segNameWeight:'700', segAlign:'left', segWb:'keep-all',
            segDirInd:'none', segQuote:'left', segFit:'auto', segRatio:'4:5', segScale:'2',
-           segBubShape:'ios', segBubAlign:'side', segBubPlace:'full', segBubText:'left' };
+           segBubShape:'ios', segBubAlign:'side', segBubPlace:'full', segBubText:'left',
+           segTrMode:'keep', segBubTrMode:'small' };
 function segVis(){
   $('fldNameW').style.display=(segs.segNameCol==='fix')?'':'none';
   $('fldRatio').style.display=(segs.segFit==='ratio')?'':'none';
   $('fldDirInd').style.display=(segs.segDirInd==='first'||segs.segDirInd==='all'||segs.segDirInd==='firstall')?'':'none';
   $('fldBubNar').style.display=(segs.segBubPlace==='narrow')?'':'none';
+  $('fldTrSize').style.display=(segs.segTrMode==='small')?'':'none';
+  $('fldBubTr').style.visibility=(segs.segBubTrMode==='keep')?'hidden':'';
 
 }
 Object.keys(segs).forEach(function(id){
@@ -937,10 +960,10 @@ Object.keys(segs).forEach(function(id){
 
 /* ===================== 스테퍼 ===================== */
 var STEP_IDS=['size','ls','lh','stretch','rowGap','sayGap','dirGap','paraGap','colGap','nameW','dirInd','quoteW','quoteGap','hlBand',
-              'pw','padX','padY','ts','tg','bubNar','bubW','bubSize','bubTr','bubSame','bubSwap','bubPad'];
+              'pw','padX','padY','ts','tg','bubNar','bubW','bubSize','bubTr','bubSame','bubSwap','bubPad','trSize'];
 var UNITS={size:'px',ls:'',lh:'',stretch:'%',rowGap:'px',sayGap:'px',dirGap:'px',paraGap:'px',
            colGap:'px',nameW:'',dirInd:'px',quoteW:'px',quoteGap:'px',pw:'px',padX:'px',padY:'px',ts:'px',tg:'px',hlBand:'%',
-           bubNar:'%',bubW:'%',bubSize:'%',bubTr:'%',bubSame:'px',bubSwap:'px',bubPad:'px'};
+           bubNar:'%',bubW:'%',bubSize:'%',bubTr:'%',bubSame:'px',bubSwap:'px',bubPad:'px',trSize:'%'};
 function shown(id){
   var v=parseFloat($(id).value);
   if(id==='lh') return (v/10).toFixed(1);
@@ -1596,6 +1619,7 @@ function parse(text){
   var lines=String(text).replace(/\r\n/g,'\n').split('\n');
   var unq=$('quoteStrip') && $('quoteStrip').checked;
   var out=[], prevKind=null, lastChar=null, lastSide='l', at=0;
+  var trSmall=segs.segTrMode==='small', bubSmall=segs.segBubTrMode!=='keep';   // 괄호 줄: 그대로 / 괄호 없이 작은 글씨
   /* 미리보기에서 드래그한 글자를 원문 자리로 되돌리려고, 줄마다
      raw: 원문에서 잘라 온 꼬리, from: 그 꼬리의 원문 위치,
      trim: 앞뒤 공백을 잘랐는지, uq: 따옴표를 벗겼는지 를 남긴다 */
@@ -1609,7 +1633,7 @@ function parse(text){
       var side=bm[2]==='<-'?'l':'r', rest=bm[3], bname='', bc=null;
       var bn=rest.match(/^([^|\t]{1,24}?)\s*(?:\||\t)\s*([\s\S]*)$/);
       if(bn){ bname=bn[1].trim(); bc=charByKey(bname); rest=bn[2]; }
-      var wb=wrappedInBr(rest);   // -> (괄호로 감싼 말) 도 괄호 없이 작은 글씨
+      var wb=bubSmall && wrappedInBr(rest);   // -> (괄호로 감싼 말) 도 괄호 없이 작은 글씨
       out.push({t:'bub', side:side, name:bc?bc.name:bname, color:bc?bc.color:null, text:wb?unbracket(rest):rest.trim(), tr:wb, ub:wb,
                 raw:rest, from:ls+raw.length-rest.length, trim:true, uq:false});
       prevKind='bub'; lastSide=side; return;
@@ -1617,8 +1641,8 @@ function parse(text){
 
     var qm=raw.match(/^\s*>\s?([\s\S]*)$/);
     if(qm){
-      var qb=qm[1].trim();
-      out.push({t:'q', text:qb, tr:/^[(（[［{]/.test(qb),
+      var qb=qm[1].trim(), qtr=/^[(（[［{]/.test(qb), qub=qtr && trSmall;
+      out.push({t:'q', text:qub?unbracket(qb):qb, tr:qtr, ub:qub,
                 raw:qm[1], from:ls+raw.length-qm[1].length, trim:true, uq:false});
       prevKind='q'; return;
     }
@@ -1637,14 +1661,16 @@ function parse(text){
     var body=raw.trim();
     var isTr=/^[(（[［{]/.test(body);
     if(prevKind==='bub' && isTr){   // 말풍선 바로 아래 (번역)은 그 말풍선 안에
-      out.push({t:'bub', sub:true, side:lastSide, text:unbracket(body), tr:true, ub:true, raw:raw, from:ls, trim:true, uq:false});
+      out.push({t:'bub', sub:true, side:lastSide, text:bubSmall?unbracket(body):body, tr:true, ub:bubSmall, raw:raw, from:ls, trim:true, uq:false});
       return;
     }
     if(prevKind==='say'){
-      out.push({t:'say', name:'', text:(unq&&!isTr)?unquote(body):body, tr:isTr, color:lastChar?lastChar.color:null,
+      var sub=isTr && trSmall;
+      out.push({t:'say', name:'', text:(unq&&!isTr)?unquote(body):(sub?unbracket(body):body), tr:isTr, ub:sub, color:lastChar?lastChar.color:null,
                 raw:raw, from:ls, trim:true, uq:!!(unq&&!isTr)});
     } else {
-      out.push({t:'dir', text:body, tr:isTr, raw:raw, from:ls, trim:true, uq:false});
+      var dub=isTr && trSmall;
+      out.push({t:'dir', text:dub?unbracket(body):body, tr:isTr, ub:dub, raw:raw, from:ls, trim:true, uq:false});
       prevKind='dir';
     }
   });
@@ -1695,12 +1721,12 @@ function build(){
       else html+=sp(sayGap);
     }
     if(b.k==='bub'){ html+=bubHtml(b, bo); prev='bub'; return; }
-    if(b.k==='dir'){ html+='<div class="p-dir'+dirCls+(b.r.tr?' p-tr':'')+'" data-r="'+b.r.i+'">'+inline(b.r.text)+'</div>'; prev='dir'; return; }
+    if(b.k==='dir'){ html+='<div class="p-dir'+dirCls+(b.r.tr?' p-tr':'')+(b.r.ub?' p-trs':'')+'" data-r="'+b.r.i+'">'+inline(b.r.text)+'</div>'; prev='dir'; return; }
 
     if(b.k==='q'){
       html+='<div class="p-q q-'+qPos+'"'+qStyle(null)+'>';
       b.lines.forEach(function(l,i){
-        html+='<div class="p-qln'+(l.tr?' p-tr':'')+'" data-r="'+l.i+'"'+(i?' style="margin-top:'+rowGap+'px"':'')+'>'+inline(l.text)+'</div>';
+        html+='<div class="p-qln'+(l.tr?' p-tr':'')+(l.ub?' p-trs':'')+'" data-r="'+l.i+'"'+(i?' style="margin-top:'+rowGap+'px"':'')+'>'+inline(l.text)+'</div>';
       });
       html+='</div>';
       prev='say'; return;
@@ -1716,7 +1742,7 @@ function build(){
       var s=[];
       if(i) s.push('margin-top:'+rowGap+'px');
       if(tint && l.color && !l.tr) s.push('color:'+l.color);
-      html+='<div class="p-ln'+(l.tr?' p-tr':'')+'" data-r="'+l.i+'"'+(s.length?' style="'+s.join(';')+'"':'')+'>'+inline(l.text)+'</div>';
+      html+='<div class="p-ln'+(l.tr?' p-tr':'')+(l.ub?' p-trs':'')+'" data-r="'+l.i+'"'+(s.length?' style="'+s.join(';')+'"':'')+'>'+inline(l.text)+'</div>';
     });
     html+='</div>';
     prev='say';
@@ -1747,7 +1773,7 @@ function bubHtml(b, o){
     }
     h+='<div class="p-br" style="justify-content:'+jc+(gap?';margin-top:'+gap+'px':'')+'">';
     h+='<div class="p-bub '+u.side+(first?' f':'')+(last?' z':'')+'">';
-    u.lines.forEach(function(l){ h+='<div class="p-bt'+(l.tr?' p-tr':'')+'" data-r="'+l.i+'">'+inline(l.text)+'</div>'; });
+    u.lines.forEach(function(l){ h+='<div class="p-bt'+(l.tr?' p-tr':'')+(l.tr&&!l.ub?' p-trk':'')+'" data-r="'+l.i+'">'+inline(l.text)+'</div>'; });
     h+='</div></div>';
   });
   return h+'</div>';
@@ -1811,7 +1837,8 @@ function render(){
   s.setProperty('--bub-r-bg', $('cBubR').value); s.setProperty('--bub-r-fg', $('cBubRF').value);
   s.setProperty('--bub-mask', $('cBg').value);   // 아래 꼬리의 안쪽을 종이 색으로 깎는다
   s.setProperty('--bub-w', (+$('bubW').value)+'%'); s.setProperty('--bub-nar', (+$('bubNar').value)+'%');
-  s.setProperty('--bub-size', String(+$('bubSize').value/100)); s.setProperty('--bub-tr', (+$('bubTr').value/100)+'em'); s.setProperty('--bub-ta', segs.segBubText);
+  s.setProperty('--bub-size', String(+$('bubSize').value/100)); s.setProperty('--bub-tr', (+$('bubTr').value/100)+'em');
+  s.setProperty('--tr-size', (+$('trSize').value/100)+'em'); s.setProperty('--bub-ta', segs.segBubText);
 
   var title=$('title').value.trim();
   paper.innerHTML='<div id="sheet">'+
@@ -2050,7 +2077,7 @@ var IDS=['title','font','size','ls','lh','stretch','rowGap','sayGap','dirGap','p
          'dirInd','quoteW','quoteGap','pw','padX','padY','ts','tg','cQuote','cQuoteT','cQInk','cQInkT',
          'cBg','cBgT','cFg','cFgT','cName','cNameT','cTr','cTrT','cDir','cDirT','cTitle','cTitleT',
          'cHl1','cHl1T','cHl2','cHl2T','cHl3','cHl3T','cEm1','cEm1T','cEm2','cEm2T','cEm3','cEm3T',
-         'bubNar','bubW','bubSize','bubTr','bubSame','bubSwap','bubPad','cBubL','cBubLT','cBubLF','cBubLFT','cBubR','cBubRT','cBubRF','cBubRFT'];
+         'bubNar','bubW','bubSize','bubTr','bubSame','bubSwap','bubPad','trSize','cBubL','cBubLT','cBubLF','cBubLFT','cBubR','cBubRT','cBubRF','cBubRFT'];
 var PRE_IDS=IDS.filter(function(x){ return x!=='title'; });
 var loading=false;
 
@@ -2118,23 +2145,6 @@ var FIXED_PRESETS=[
          segQuote:'left', segFit:'ratio', segRatio:'148:210', segScale:'2' },
   guide:true, charTint:false, quoteChar:false, quoteAuto:false, quoteStrip:true, smartQ:false } },
 
-/* 4:5 종이 — 프리텐다드 · 줄간격·자간·들여쓰기·양쪽 정렬은 소설과 같고, 글자 크기·여백은 넉넉하게
-   900 × 1125px (PNG 2배 = 1800 × 2250) · 글자 23 · 좌우 여백 120 · 위아래 120
-   글이 짧으면 종이 세로 가운데에 놓인다 */
-{ name:'4:5', data:{
-  v:{ font:'"Pretendard",sans-serif', size:'23', lh:'18', ls:'-1.7', stretch:'100',
-      rowGap:'0', sayGap:'0', dirGap:'0', paraGap:'20', colGap:'32',
-      nameW:'7', dirInd:'22', quoteW:'2', quoteGap:'16',
-      pw:'900', padX:'120', padY:'120', ts:'26', tg:'34', hlBand:'55',
-      cBg:'#ffffff', cBgT:'#ffffff', cFg:'#1f1d1a', cFgT:'#1f1d1a',
-      cName:'#1f1d1a', cNameT:'#1f1d1a', cTr:'#6b665e', cTrT:'#6b665e',
-      cDir:'#1f1d1a', cDirT:'#1f1d1a', cTitle:'#1f1d1a', cTitleT:'#1f1d1a',
-      cQuote:'#cfc9bd', cQuoteT:'#cfc9bd', cQInk:'#1f1d1a', cQInkT:'#1f1d1a' },
-  segs:{ segNameCol:'auto', segNameAlign:'left', segNameWeight:'400',
-         segAlign:'justify', segWb:'break-all', segDirInd:'firstall',
-         segQuote:'left', segFit:'ratio', segRatio:'4:5', segScale:'2' },
-  guide:true, charTint:false, quoteChar:false, quoteAuto:false, quoteStrip:true, smartQ:false } },
-
 { name:'대본', data:{
   v:{ font:'"Pretendard",sans-serif', size:'18', lh:'18', ls:'-1.3', stretch:'96',
       rowGap:'2', sayGap:'14', dirGap:'14', paraGap:'24', colGap:'28',
@@ -2162,24 +2172,8 @@ var FIXED_PRESETS=[
   segs:{ segNameCol:'auto', segNameAlign:'left', segNameWeight:'700',
          segAlign:'justify', segWb:'break-all', segDirInd:'firstall',
          segQuote:'left', segFit:'auto', segRatio:'4:5', segScale:'2' },
-  guide:true, charTint:false, quoteChar:false, quoteAuto:false, quoteStrip:true, smartQ:true } },
+  guide:true, charTint:false, quoteChar:false, quoteAuto:false, quoteStrip:true, smartQ:true } }
 
-/* 2 — 글자 21 · 줄간격·자간·들여쓰기는 소설과 같게, 가로 940 종이에, 세로는 글 길이에 맞춤
-   글자 크기 ÷ 종이 가로가 1(18 ÷ 800)과 같아서 폰에서 1과 같은 크기로 보인다
-   좌우 여백 100 · 위아래 70 · 비율 고정으로 바꾸면 5:4 (940 × 752) */
-{ name:'2', data:{
-  v:{ font:'"Pretendard",sans-serif', size:'21', lh:'18', ls:'-1.7', stretch:'100',
-      rowGap:'0', sayGap:'0', dirGap:'0', paraGap:'20', colGap:'32',
-      nameW:'7', dirInd:'22', quoteW:'2', quoteGap:'16',
-      pw:'940', padX:'100', padY:'70', ts:'26', tg:'34', hlBand:'55',
-      cBg:'#ffffff', cBgT:'#ffffff', cFg:'#1f1d1a', cFgT:'#1f1d1a',
-      cName:'#1f1d1a', cNameT:'#1f1d1a', cTr:'#6b665e', cTrT:'#6b665e',
-      cDir:'#1f1d1a', cDirT:'#1f1d1a', cTitle:'#1f1d1a', cTitleT:'#1f1d1a',
-      cQuote:'#cfc9bd', cQuoteT:'#cfc9bd', cQInk:'#1f1d1a', cQInkT:'#1f1d1a' },
-  segs:{ segNameCol:'auto', segNameAlign:'left', segNameWeight:'400',
-         segAlign:'justify', segWb:'break-all', segDirInd:'firstall',
-         segQuote:'left', segFit:'auto', segRatio:'5:4', segScale:'2' },
-  guide:true, charTint:false, quoteChar:false, quoteAuto:false, quoteStrip:true, smartQ:false } }
 ];
 function renderFixed(){
   var wrap=$('preFixed'); if(!wrap) return;
