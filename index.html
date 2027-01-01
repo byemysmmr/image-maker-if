@@ -51,7 +51,7 @@
   .head__mark{font-size:14px;font-weight:600;letter-spacing:0;}
   .head__sub{font-size:12px;color:var(--ink-2);letter-spacing:0;}
 
-  .writing{flex:none;padding:16px 16px 12px;}
+  .writing{flex:none;padding:16px 16px 0;}
   /* 내용 칸: 머리(이름·글자 수) / 입력 / 서식 막대를 한 상자로 */
   .box{border:1px solid var(--line);border-radius:6px;background:var(--panel);overflow:hidden;transition:border-color .16s var(--ease);}
   .box:focus-within{border-color:#818b98;}
@@ -73,6 +73,7 @@
   .act--sub{background:var(--panel-2);color:var(--ink);border:1px solid var(--line);}
   .act--sub:hover{background:var(--panel-3);}
   .act[disabled]{opacity:.5;pointer-events:none;}
+  .act[hidden]{display:none;}
 
   .view{display:flex;flex-direction:column;min-width:0;min-height:0;background:var(--bg);}
   .view__bar{display:flex;align-items:center;gap:10px;height:var(--head-h);padding:0 22px;flex:none;}
@@ -132,8 +133,8 @@
     border-radius:6px;background:var(--panel);transition:border-color .14s var(--ease);}
   .step:hover{border-color:var(--line-2);}
   .step input[type=range]{display:none;}
-  .step b{position:relative;flex:none;width:30px;display:flex;align-items:center;justify-content:center;
-    border:none;background:transparent;color:var(--ink-2);cursor:pointer;font-size:16px;font-weight:400;
+  .step b{position:relative;flex:none;width:26px;display:flex;align-items:center;justify-content:center;
+    border:none;background:transparent;color:var(--ink);cursor:pointer;font-size:16px;font-weight:400;
     line-height:1;user-select:none;touch-action:manipulation;transition:background .14s var(--ease);}
   .step b:hover{background:var(--panel-2);color:var(--ink);}
   .step b[disabled]{color:var(--line-2);cursor:default;background:transparent;}
@@ -148,11 +149,12 @@
     background:var(--panel-3);border:0;border-radius:6px;}
   .seg button{flex:1 1 0;min-width:0;height:32px;padding:0 4px;cursor:pointer;
     border:1px solid transparent;border-radius:6px;
-    background:none;font-size:12.5px;font-weight:400;color:var(--ink);letter-spacing:-.01em;
+    background:none;font-size:12.5px;font-weight:400;color:var(--ink-2);letter-spacing:-.01em;
     white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
     transition:background .14s var(--ease);}
-  .seg button:hover{background:var(--hover);}
-  .seg button[aria-pressed="true"]{background:var(--panel);border-color:#818b98;font-weight:600;}
+  .seg button:hover{background:var(--hover);color:var(--ink);}
+  .seg button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff;font-weight:600;}
+  #segRatio button{flex-basis:25%;}
   .seg--wrap button{flex:0 0 33.333%;}
   .seg--half button{flex:0 0 50%;}
 
@@ -161,20 +163,19 @@
   .c{min-width:0;}
   .c>label{display:block;font-size:12px;font-weight:600;color:var(--ink);letter-spacing:0;
     margin:0 0 5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-  .c__box{display:flex;align-items:center;gap:8px;height:32px;min-width:0;}
-  .c input[type=color]{width:24px;height:24px;flex:none;padding:0;border-radius:4px;overflow:hidden;cursor:pointer;
+  .c__box{display:flex;align-items:center;gap:6px;height:32px;min-width:0;}
+  .c__box input[type=color]{width:24px;height:24px;flex:none;padding:0;border-radius:4px;overflow:hidden;cursor:pointer;
     border:1px solid var(--line);background:var(--panel);-webkit-appearance:none;appearance:none;}
-  .c input[type=color]::-webkit-color-swatch-wrapper{padding:0;}
-  .c input[type=color]::-webkit-color-swatch{border:none;border-radius:0;}
-  .c input[type=color]::-moz-color-swatch{border:none;border-radius:0;}
+  .c__box input[type=color]::-webkit-color-swatch-wrapper{padding:0;}
+  .c__box input[type=color]::-webkit-color-swatch{border:none;border-radius:0;}
+  .c__box input[type=color]::-moz-color-swatch{border:none;border-radius:0;}
   .c__hex{flex:1;min-width:0;height:auto;padding:0;border:none!important;background:transparent!important;
     color:var(--ink-2);font-size:11.5px;font-family:ui-monospace,"SF Mono",Menlo,monospace;
     text-transform:uppercase;letter-spacing:0;border-radius:0;}
   .c__hex:focus{box-shadow:none!important;color:var(--ink);}
 
-  .sw{display:flex;align-items:center;gap:12px;cursor:pointer;user-select:none;background:var(--panel);
-    border:1px solid var(--line);border-radius:6px;padding:10px 12px;transition:border-color .16s var(--ease);}
-  .sw:hover{border-color:var(--line-2);}
+  .sw{display:flex;align-items:center;gap:12px;min-height:40px;cursor:pointer;user-select:none;}
+  :not(.sw) + .sw{margin-top:6px;padding-top:4px;border-top:1px solid var(--line);}
   .sw>input[type=checkbox]{appearance:none;-webkit-appearance:none;flex:none;width:36px;height:20px;margin:0;
     border-radius:999px;background:var(--panel-3);border:1px solid var(--line);position:relative;cursor:pointer;
     transition:background .2s var(--ease),border-color .2s;}
@@ -183,7 +184,7 @@
   .sw>input[type=checkbox]:checked{background:var(--accent);border-color:var(--accent);}
   .sw>input[type=checkbox]:checked::after{transform:translateX(16px);box-shadow:none;}
   .sw__t{display:flex;flex-direction:column;gap:2px;flex:1;}
-  .sw__t b{font-size:13px;font-weight:600;}
+  .sw__t b{font-size:12.5px;font-weight:400;color:var(--ink);}
   .sw__t span{font-size:12px;color:var(--ink-2);line-height:1.45;}
 
   /* ── 설정: 프리셋 + 탭 ───────────────────────── */
@@ -214,21 +215,36 @@
   .tab::after{content:attr(data-t);height:0;overflow:hidden;visibility:hidden;font-weight:600;}
   .tab:hover{color:var(--ink);}
   .tab[aria-selected="true"]{color:var(--ink);font-weight:600;box-shadow:inset 0 -2px 0 var(--ink);}
-  .tabp{padding:16px 12px 16px;}
+  .tabp{--lw:72px;padding:8px 12px 12px;container-type:inline-size;}
+  /* 설정 칸이 좁을 때(좁은 창·휴대폰): 이름 칸과 −/+ 버튼을 줄여 숫자가 잘리지 않게 */
+  @container (max-width:380px){
+    .set-row{--lw:58px;}
+    .step b{width:22px;}
+  }
+  /* 설정 줄: 이름은 왼쪽, 칸은 오른쪽. 짧은 숫자 칸은 한 줄에 두 개 */
+  .set-row{display:grid;grid-template-columns:var(--lw) minmax(0,1fr);align-items:center;gap:8px;min-height:40px;min-width:0;}
+  .set-lab{font-size:12px;color:var(--ink-2);line-height:1.3;word-break:keep-all;}
+  .set-lab .note{display:block;font-size:11px;color:var(--ink-3);}
+  .set-pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 12px;}
+  .set-sw3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;}
+  .set-row .chips{margin:0!important;}
+  .set-row .seg--wrap{margin:4px 0;}
+  .grp > .seg{margin:4px 0;}
   .tabp[hidden]{display:none;}
 
-  .grp{margin-top:20px;padding-top:18px;border-top:1px solid var(--line);}
+  .grp{margin-top:12px;padding-top:12px;border-top:1px solid var(--line);}
+  .grp > .sec__t{margin:0 0 2px;}
   .tabp > .grp:first-child{margin-top:0;padding-top:0;border-top:0;}
 
-  .more{margin-top:20px;border-top:1px solid var(--line);}
+  .more{margin-top:12px;border-top:1px solid var(--line);}
   .more>summary{list-style:none;cursor:pointer;user-select:none;display:flex;align-items:center;gap:7px;
-    padding:14px 0 0;font-size:12px;font-weight:600;color:var(--ink-2);}
+    padding:12px 0 0;font-size:12px;font-weight:600;color:var(--ink-2);}
   .more>summary::-webkit-details-marker{display:none;}
   .more>summary::marker{content:"";}
   .more>summary::before{content:"+";width:12px;text-align:center;font-size:14px;line-height:1;}
   .more[open]>summary::before{content:"−";}
   .more>summary:hover{color:var(--ink);}
-  .more>.grp:first-of-type{margin-top:14px;}
+  .more>.grp:first-of-type{margin-top:12px;}
 
   /* 접은글 — 메뉴가 길어 한눈에 안 들어오는 문제를 접어서 푼다 */
   .fold{border:1px solid var(--line);border-radius:6px;background:var(--panel);overflow:hidden;}
@@ -275,7 +291,6 @@
   .mini:hover{background:var(--panel-3);}
 
   .hint{font-size:12px;color:var(--ink-2);line-height:1.6;margin:10px 0 0;}
-  .writing .hint{margin-top:8px;}
   .hint code{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:11.5px;background:var(--panel-3);
     padding:1px 5px;border-radius:4px;color:var(--ink);}
   .warn{font-size:12px;line-height:1.6;margin:10px 0 0;color:var(--danger);}
@@ -475,10 +490,6 @@
         <button class="tool" type="button" id="btnClear" title="서식 지우기"><svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 15.5H16"/><path d="M11.8 4.2 4.5 11.5a1.4 1.4 0 0 0 0 2l1.8 1.8h3.4l6.3-6.3a1.4 1.4 0 0 0 0-2l-2.2-2.8a1.4 1.4 0 0 0-2 0Z"/></svg></button>
       </div>
       </div>
-      <p class="hint">
-        글자 드래그 시 서식 막대가 뜹니다 (미리보기에서도 ok) 버튼 클릭도 ok!<br>
-        <code>이름 | 대사</code> 를 적으면 이름이 왼쪽 열에 붙고 이름 없는 줄은 지문 형식으로 폭 전체를 사용해요!
-      </p>
     </div>
 
     <div class="scroll">
@@ -511,139 +522,54 @@
         <button class="tab" type="button" role="tab" data-tab="t-bub"  aria-selected="false" data-t="말풍선">말풍선</button>
       </nav>
       <div class="tabp" id="t-type" role="tabpanel">
-      <div class="row">
-        <div class="fld">
-          <div class="lab">글꼴</div>
-          <select id="font">
+        <div class="set-row"><span class="set-lab">글꼴</span><select id="font">
             <option value='"Pretendard",sans-serif' selected>프리텐다드</option>
             <option value="'BookkMyungjo',serif">부크크 명조</option>
             <option value="'KoPubBatangLight',serif">코펍 명조 라이트</option>
-          </select>
-        </div>
-        <div class="fld">
-          <div class="lab">크기</div>
-          <div class="step" data-for="size"><b>−</b><span class="n"></span><input type="range" id="size" min="10" max="60" step="1" value="18"><b>+</b></div>
-        </div>
-      </div>
-      <div class="row3" style="margin-top:14px">
-        <div class="fld">
-          <div class="lab">행간</div>
-          <div class="step" data-for="lh"><b>−</b><span class="n"></span><input type="range" id="lh" min="10" max="26" step="1" value="18"><b>+</b></div>
-        </div>
-        <div class="fld">
-          <div class="lab">자간</div>
-          <div class="step" data-for="ls"><b>−</b><span class="n"></span><input type="range" id="ls" min="-2" max="2" step="0.1" value="-1.3"><b>+</b></div>
-        </div>
-        <div class="fld">
-          <div class="lab">장평</div>
-          <div class="step" data-for="stretch"><b>−</b><span class="n"></span><input type="range" id="stretch" min="80" max="120" step="1" value="100"><b>+</b></div>
-        </div>
-      </div>
-      <div class="fld" style="margin-top:14px">
-        <div class="lab">본문 정렬</div>
-        <div class="seg" id="segAlign">
+          </select></div>
+        <div class="set-pair"><div class="set-row"><span class="set-lab">크기</span><div class="step" data-for="size"><b>−</b><span class="n"></span><input type="range" id="size" min="10" max="60" step="1" value="18"><b>+</b></div></div><div class="set-row"><span class="set-lab">행간</span><div class="step" data-for="lh"><b>−</b><span class="n"></span><input type="range" id="lh" min="10" max="26" step="1" value="18"><b>+</b></div></div></div>
+        <div class="set-pair"><div class="set-row"><span class="set-lab">자간</span><div class="step" data-for="ls"><b>−</b><span class="n"></span><input type="range" id="ls" min="-2" max="2" step="0.1" value="-1.3"><b>+</b></div></div><div class="set-row"><span class="set-lab">장평</span><div class="step" data-for="stretch"><b>−</b><span class="n"></span><input type="range" id="stretch" min="80" max="120" step="1" value="100"><b>+</b></div></div></div>
+        <div class="set-row"><span class="set-lab">본문 정렬</span><div class="seg" id="segAlign">
           <button type="button" data-v="left" aria-pressed="true">왼쪽</button>
           <button type="button" data-v="center" aria-pressed="false">가운데</button>
           <button type="button" data-v="right" aria-pressed="false">오른쪽</button>
           <button type="button" data-v="justify" aria-pressed="false">양쪽</button>
-        </div>
-      </div>
-      <div class="fld" style="margin-top:14px">
-        <div class="lab">줄바꿈 기준</div>
-        <div class="seg" id="segWb">
+        </div></div>
+        <div class="set-row"><span class="set-lab">줄바꿈 기준</span><div class="seg" id="segWb">
           <button type="button" data-v="keep-all" aria-pressed="true">단어 단위</button>
           <button type="button" data-v="break-all" aria-pressed="false">글자 단위</button>
-        </div>
-      </div>
-      <div class="fld" style="margin-top:14px">
-        <div class="lab">괄호 줄</div>
-        <div class="seg" id="segTrMode">
+        </div></div>
+        <div class="set-row"><span class="set-lab">괄호 줄</span><div class="seg" id="segTrMode">
           <button type="button" data-v="keep" aria-pressed="true">괄호 그대로</button>
           <button type="button" data-v="small" aria-pressed="false">작은 글씨로</button>
-        </div>
-      </div>
-      <div class="fld" id="fldTrSize" style="margin-top:14px;display:none">
-        <div class="lab">작은 글씨 크기</div>
-        <div class="step" data-for="trSize"><b>−</b><span class="n"></span><input type="range" id="trSize" min="50" max="100" step="2" value="86"><b>+</b></div>
-      </div>
-      <label class="sw" style="margin-top:14px">
-        <span class="sw__t"><b>둥근 따옴표</b><span><code>"</code> <code>'</code> 를 <code>“ ”</code> <code>‘ ’</code> 로 바꿔 보여 줍니다. 적어 둔 글은 그대로예요</span></span>
-        <input type="checkbox" id="smartQ">
-      </label>
+        </div></div>
+        <div class="set-pair" id="fldTrSize" style="display:none"><span></span><div class="set-row"><span class="set-lab">크기</span><div class="step" data-for="trSize"><b>−</b><span class="n"></span><input type="range" id="trSize" min="50" max="100" step="2" value="86"><b>+</b></div></div></div>
+        <label class="sw" title="&quot; ' 를 “ ” ‘ ’ 로 바꿔 보여 줍니다. 적어 둔 글은 그대로예요"><span class="sw__t"><b>둥근 따옴표</b></span><input type="checkbox" id="smartQ"></label>
       </div>
       <div class="tabp" id="t-lay" role="tabpanel" hidden>
-        <div class="grp">
-          <h4 class="sec__t">간격</h4>
-      <div class="row">
-        <div class="fld">
-          <div class="lab">대사 ↔ 번역</div>
-          <div class="step" data-for="rowGap"><b>−</b><span class="n"></span><input type="range" id="rowGap" min="0" max="60" step="1" value="0"><b>+</b></div>
+        <div class="grp"><h4 class="sec__t">간격</h4>
+        <div class="set-pair"><div class="set-row"><span class="set-lab">대사 ↔ 번역</span><div class="step" data-for="rowGap"><b>−</b><span class="n"></span><input type="range" id="rowGap" min="0" max="60" step="1" value="0"><b>+</b></div></div><div class="set-row"><span class="set-lab">대사 ↔ 대사</span><div class="step" data-for="sayGap"><b>−</b><span class="n"></span><input type="range" id="sayGap" min="0" max="80" step="1" value="0"><b>+</b></div></div></div>
+        <div class="set-pair"><div class="set-row"><span class="set-lab">대사 ↔ 지문</span><div class="step" data-for="dirGap"><b>−</b><span class="n"></span><input type="range" id="dirGap" min="0" max="100" step="1" value="0"><b>+</b></div></div><div class="set-row"><span class="set-lab">빈 줄</span><div class="step" data-for="paraGap"><b>−</b><span class="n"></span><input type="range" id="paraGap" min="0" max="120" step="2" value="18"><b>+</b></div></div></div>
         </div>
-        <div class="fld">
-          <div class="lab">대사 ↔ 대사</div>
-          <div class="step" data-for="sayGap"><b>−</b><span class="n"></span><input type="range" id="sayGap" min="0" max="80" step="1" value="0"><b>+</b></div>
-        </div>
-      </div>
-      <div class="row" style="margin-top:14px">
-        <div class="fld">
-          <div class="lab">대사 ↔ 지문</div>
-          <div class="step" data-for="dirGap"><b>−</b><span class="n"></span><input type="range" id="dirGap" min="0" max="100" step="1" value="0"><b>+</b></div>
-        </div>
-        <div class="fld">
-          <div class="lab">빈 줄</div>
-          <div class="step" data-for="paraGap"><b>−</b><span class="n"></span><input type="range" id="paraGap" min="0" max="120" step="2" value="18"><b>+</b></div>
-        </div>
-      </div>
-        </div>
-        <div class="grp">
-          <h4 class="sec__t">이름 칸</h4>
-      <div class="fld">
-        <div class="lab">칸 너비</div>
-        <div class="seg" id="segNameCol">
+        <div class="grp"><h4 class="sec__t">이름 칸</h4>
+        <div class="set-row"><span class="set-lab">칸 너비</span><div class="seg" id="segNameCol">
           <button type="button" data-v="auto" aria-pressed="true">가장 긴 이름에 맞춤</button>
           <button type="button" data-v="fix" aria-pressed="false">직접 지정</button>
-        </div>
-      </div>
-      <div class="row" style="margin-top:14px">
-        <div class="fld" id="fldNameW" style="display:none">
-          <div class="lab">너비</div>
-          <div class="step" data-for="nameW"><b>−</b><span class="n"></span><input type="range" id="nameW" min="2" max="20" step="0.5" value="7"><b>+</b></div>
-        </div>
-        <div class="fld">
-          <div class="lab">이름 ↔ 대사</div>
-          <div class="step" data-for="colGap"><b>−</b><span class="n"></span><input type="range" id="colGap" min="0" max="120" step="2" value="28"><b>+</b></div>
-        </div>
-      </div>
-      <div class="row" style="margin-top:14px">
-        <div class="fld">
-          <div class="lab">이름 정렬</div>
-          <div class="seg" id="segNameAlign">
+        </div></div>
+        <div class="set-pair"><div class="set-row" id="fldNameW" style="display:none"><span class="set-lab">너비</span><div class="step" data-for="nameW"><b>−</b><span class="n"></span><input type="range" id="nameW" min="2" max="20" step="0.5" value="7"><b>+</b></div></div><div class="set-row"><span class="set-lab">이름 ↔ 대사</span><div class="step" data-for="colGap"><b>−</b><span class="n"></span><input type="range" id="colGap" min="0" max="120" step="2" value="28"><b>+</b></div></div></div>
+        <div class="set-pair"><div class="set-row"><span class="set-lab">이름 정렬</span><div class="seg" id="segNameAlign">
             <button type="button" data-v="left" aria-pressed="true">왼쪽</button>
             <button type="button" data-v="right" aria-pressed="false">오른쪽</button>
-          </div>
-        </div>
-        <div class="fld">
-          <div class="lab">이름 굵기</div>
-          <div class="seg" id="segNameWeight">
+          </div></div><div class="set-row"><span class="set-lab">이름 굵기</span><div class="seg" id="segNameWeight">
             <button type="button" data-v="400" aria-pressed="false">보통</button>
             <button type="button" data-v="700" aria-pressed="true">굵게</button>
-          </div>
-        </div>
-      </div>
-      <label class="sw" style="margin-top:14px">
-        <span class="sw__t"><b>정렬선 보기</b><span>편집창에서만 확인 가능하며 저장 이미지에선 뜨지 않습니다</span></span>
-        <input type="checkbox" id="guide" checked>
-      </label>
-      <label class="sw" style="margin-top:10px">
-        <span class="sw__t"><b>대사 따옴표 빼기</b><span><code>이름 | "대사"</code> 처럼 통째로 감싼 따옴표만 화면에서 뺍니다. 적어 둔 글은 그대로예요</span></span>
-        <input type="checkbox" id="quoteStrip" checked>
-      </label>
+          </div></div></div>
+        <label class="sw" title="편집창에서만 확인 가능하며 저장 이미지에선 뜨지 않습니다"><span class="sw__t"><b>정렬선 보기</b></span><input type="checkbox" id="guide" checked></label>
+        <label class="sw" title="이름 | &quot;대사&quot; 처럼 통째로 감싼 따옴표만 화면에서 뺍니다. 적어 둔 글은 그대로예요"><span class="sw__t"><b>대사 따옴표 빼기</b></span><input type="checkbox" id="quoteStrip" checked></label>
         </div>
         <details class="more">
-          <summary>더 보기</summary>
-        <div class="grp">
-          <h4 class="sec__t">들여쓰기</h4>
-      <div class="fld">
+        <summary>더 보기</summary>
+        <div class="grp"><h4 class="sec__t">들여쓰기</h4>
         <div class="seg seg--wrap seg--half" id="segDirInd">
           <button type="button" data-v="none" aria-pressed="true">없음</button>
           <button type="button" data-v="first" aria-pressed="false">첫 줄만</button>
@@ -652,94 +578,38 @@
           <button type="button" data-v="col" aria-pressed="false">대사 칸에 맞춤</button>
           <button type="button" data-v="all" aria-pressed="false">전체</button>
         </div>
-      </div>
-      <div class="fld" id="fldDirInd" style="margin-top:14px;display:none">
-        <div class="lab">들여쓸 만큼</div>
-        <div class="step" data-for="dirInd"><b>−</b><span class="n"></span><input type="range" id="dirInd" min="0" max="300" step="2" value="20"><b>+</b></div>
-      </div>
+        <div class="set-pair" id="fldDirInd" style="display:none"><div class="set-row"><span class="set-lab">들여쓸 만큼</span><div class="step" data-for="dirInd"><b>−</b><span class="n"></span><input type="range" id="dirInd" min="0" max="300" step="2" value="20"><b>+</b></div></div><span></span></div>
         </div>
-        <div class="grp">
-          <h4 class="sec__t">인용선</h4>
-      <div class="fld">
-        <div class="lab">위치</div>
-        <div class="seg" id="segQuote">
+        <div class="grp"><h4 class="sec__t">인용선</h4>
+        <div class="set-pair"><div class="set-row"><span class="set-lab">위치</span><div class="seg" id="segQuote">
           <button type="button" data-v="left" aria-pressed="true">왼쪽</button>
           <button type="button" data-v="right" aria-pressed="false">오른쪽</button>
-        </div>
-      </div>
-      <div id="quoteOpts">
-        <div class="row" style="margin-top:14px">
-          <div class="fld">
-            <div class="lab">두께</div>
-            <div class="step" data-for="quoteW"><b>−</b><span class="n"></span><input type="range" id="quoteW" min="1" max="16" step="1" value="3"><b>+</b></div>
-          </div>
-          <div class="fld">
-            <div class="lab">선 ↔ 글</div>
-            <div class="step" data-for="quoteGap"><b>−</b><span class="n"></span><input type="range" id="quoteGap" min="0" max="60" step="1" value="14"><b>+</b></div>
-          </div>
-        </div>
-        <div class="fld" style="margin-top:14px">
-          <div class="lab">선 색</div>
-          <div class="c__box">
-            <input type="color" id="cQuote" value="#c8cfc0">
-            <input class="c__hex" type="text" id="cQuoteT" value="#c8cfc0">
-          </div>
-        </div>
-        <div class="fld" style="margin-top:14px">
-          <div class="lab">글자색 <span class="note">&gt; 줄 안쪽</span></div>
-          <div class="c__box">
-            <input type="color" id="cQInk" value="#1a1a1a">
-            <input class="c__hex" type="text" id="cQInkT" value="#1a1a1a">
-          </div>
-        </div>
-        <label class="sw" style="margin-top:12px">
-          <span class="sw__t"><b>대사에도 자동으로</b></span>
-          <input type="checkbox" id="quoteAuto">
-        </label>
-        <label class="sw" style="margin-top:10px">
-          <span class="sw__t"><b>인물 색으로</b></span>
-          <input type="checkbox" id="quoteChar">
-        </label>
+        </div></div><span></span></div>
+        <div id="quoteOpts">
+        <div class="set-pair"><div class="set-row"><span class="set-lab">두께</span><div class="step" data-for="quoteW"><b>−</b><span class="n"></span><input type="range" id="quoteW" min="1" max="16" step="1" value="3"><b>+</b></div></div><div class="set-row"><span class="set-lab">선 ↔ 글</span><div class="step" data-for="quoteGap"><b>−</b><span class="n"></span><input type="range" id="quoteGap" min="0" max="60" step="1" value="14"><b>+</b></div></div></div>
+        <div class="set-pair"><div class="set-row"><span class="set-lab">선 색</span><div class="c__box"><input type="color" id="cQuote" value="#c8cfc0"><input class="c__hex" type="text" id="cQuoteT" value="#c8cfc0"></div></div><div class="set-row"><span class="set-lab">글자색<span class="note">&gt; 줄 안쪽</span></span><div class="c__box"><input type="color" id="cQInk" value="#1a1a1a"><input class="c__hex" type="text" id="cQInkT" value="#1a1a1a"></div></div></div>
+        <label class="sw"><span class="sw__t"><b>대사에도 자동으로</b></span><input type="checkbox" id="quoteAuto"></label>
+        <label class="sw"><span class="sw__t"><b>인물 색으로</b></span><input type="checkbox" id="quoteChar"></label>
         <p class="hint">이어진 <code>&gt;</code> 줄은 선 하나로 묶입니다</p>
-      </div>
         </div>
-
+        </div>
         </details>
       </div>
       <div class="tabp" id="t-col" role="tabpanel" hidden>
-      <div class="cgrid">
-        <div class="c"><label>배경</label><div class="c__box"><input type="color" id="cBg" value="#ffffff"><input class="c__hex" type="text" id="cBgT" value="#ffffff"></div></div>
-        <div class="c"><label>대사</label><div class="c__box"><input type="color" id="cFg" value="#1a1a1a"><input class="c__hex" type="text" id="cFgT" value="#1a1a1a"></div></div>
-        <div class="c"><label>이름 기본</label><div class="c__box"><input type="color" id="cName" value="#1a1a1a"><input class="c__hex" type="text" id="cNameT" value="#1a1a1a"></div></div>
-        <div class="c"><label>번역</label><div class="c__box"><input type="color" id="cTr" value="#666666"><input class="c__hex" type="text" id="cTrT" value="#666666"></div></div>
-        <div class="c"><label>지문</label><div class="c__box"><input type="color" id="cDir" value="#1a1a1a"><input class="c__hex" type="text" id="cDirT" value="#1a1a1a"></div></div>
-        <div class="c"><label>제목</label><div class="c__box"><input type="color" id="cTitle" value="#1a1a1a"><input class="c__hex" type="text" id="cTitleT" value="#1a1a1a"></div></div>
-      </div>
-      <div class="cgrid cgrid--3" style="margin-top:14px">
-        <div class="c"><label>형광 1</label><div class="c__box"><input type="color" id="cHl1" value="#e7ecdf"><input class="c__hex" type="text" id="cHl1T" value="#e7ecdf"></div></div>
-        <div class="c"><label>형광 2</label><div class="c__box"><input type="color" id="cHl2" value="#dfe6ec"><input class="c__hex" type="text" id="cHl2T" value="#dfe6ec"></div></div>
-        <div class="c"><label>형광 3</label><div class="c__box"><input type="color" id="cHl3" value="#efe0e6"><input class="c__hex" type="text" id="cHl3T" value="#efe0e6"></div></div>
-        <div class="c"><label>강조 1</label><div class="c__box"><input type="color" id="cEm1" value="#6b8c3a"><input class="c__hex" type="text" id="cEm1T" value="#6b8c3a"></div></div>
-        <div class="c"><label>강조 2</label><div class="c__box"><input type="color" id="cEm2" value="#3c5f8a"><input class="c__hex" type="text" id="cEm2T" value="#3c5f8a"></div></div>
-        <div class="c"><label>강조 3</label><div class="c__box"><input type="color" id="cEm3" value="#a8443c"><input class="c__hex" type="text" id="cEm3T" value="#a8443c"></div></div>
-      </div>
-      <div class="fld" style="margin-top:14px">
-        <div class="lab">밑줄형 형광펜 두께</div>
-        <div class="step" data-for="hlBand"><b>−</b><span class="n"></span><input type="range" id="hlBand" min="20" max="100" step="5" value="55"><b>+</b></div>
-      </div>
-      <p class="hint">형광펜은 두 가지예요. 글자를 꽉 채우는 쪽과, 아래쪽만 칠하는 쪽.</p>
+        <div class="set-pair"><div class="set-row"><span class="set-lab">배경</span><div class="c__box"><input type="color" id="cBg" value="#ffffff"><input class="c__hex" type="text" id="cBgT" value="#ffffff"></div></div><div class="set-row"><span class="set-lab">대사</span><div class="c__box"><input type="color" id="cFg" value="#1a1a1a"><input class="c__hex" type="text" id="cFgT" value="#1a1a1a"></div></div></div>
+        <div class="set-pair"><div class="set-row"><span class="set-lab">이름 기본</span><div class="c__box"><input type="color" id="cName" value="#1a1a1a"><input class="c__hex" type="text" id="cNameT" value="#1a1a1a"></div></div><div class="set-row"><span class="set-lab">번역</span><div class="c__box"><input type="color" id="cTr" value="#666666"><input class="c__hex" type="text" id="cTrT" value="#666666"></div></div></div>
+        <div class="set-pair"><div class="set-row"><span class="set-lab">지문</span><div class="c__box"><input type="color" id="cDir" value="#1a1a1a"><input class="c__hex" type="text" id="cDirT" value="#1a1a1a"></div></div><div class="set-row"><span class="set-lab">제목</span><div class="c__box"><input type="color" id="cTitle" value="#1a1a1a"><input class="c__hex" type="text" id="cTitleT" value="#1a1a1a"></div></div></div>
+        <div class="set-row"><span class="set-lab">형광</span><div class="set-sw3"><div class="c__box"><input type="color" id="cHl1" title="형광 1" aria-label="형광 1" value="#e7ecdf"><input class="c__hex" type="text" id="cHl1T" value="#e7ecdf"></div><div class="c__box"><input type="color" id="cHl2" title="형광 2" aria-label="형광 2" value="#dfe6ec"><input class="c__hex" type="text" id="cHl2T" value="#dfe6ec"></div><div class="c__box"><input type="color" id="cHl3" title="형광 3" aria-label="형광 3" value="#efe0e6"><input class="c__hex" type="text" id="cHl3T" value="#efe0e6"></div></div></div>
+        <div class="set-row"><span class="set-lab">강조</span><div class="set-sw3"><div class="c__box"><input type="color" id="cEm1" title="강조 1" aria-label="강조 1" value="#6b8c3a"><input class="c__hex" type="text" id="cEm1T" value="#6b8c3a"></div><div class="c__box"><input type="color" id="cEm2" title="강조 2" aria-label="강조 2" value="#3c5f8a"><input class="c__hex" type="text" id="cEm2T" value="#3c5f8a"></div><div class="c__box"><input type="color" id="cEm3" title="강조 3" aria-label="강조 3" value="#a8443c"><input class="c__hex" type="text" id="cEm3T" value="#a8443c"></div></div></div>
+        <div class="set-pair"><div class="set-row"><span class="set-lab">밑줄형 형광펜 두께</span><div class="step" data-for="hlBand"><b>−</b><span class="n"></span><input type="range" id="hlBand" min="20" max="100" step="5" value="55"><b>+</b></div></div><span></span></div>
+        <p class="hint">형광펜은 두 가지예요. 글자를 꽉 채우는 쪽과, 아래쪽만 칠하는 쪽.</p>
       </div>
       <div class="tabp" id="t-pap" role="tabpanel" hidden>
-      <div class="fld">
-        <div class="lab">세로 길이</div>
-        <div class="seg" id="segFit">
+        <div class="set-row"><span class="set-lab">세로 길이</span><div class="seg" id="segFit">
           <button type="button" data-v="auto" aria-pressed="true">글 길이에 맞춤</button>
           <button type="button" data-v="ratio" aria-pressed="false">비율 고정</button>
-        </div>
-      </div>
-      <div class="fld" id="fldRatio" style="margin-top:14px;display:none">
-        <div class="lab">비율</div>
-        <div class="seg seg--wrap" id="segRatio">
+        </div></div>
+        <div class="set-row" id="fldRatio" style="display:none"><span class="set-lab">비율</span><div class="seg seg--wrap" id="segRatio">
           <button type="button" data-v="148:210" aria-pressed="false">A5</button>
           <button type="button" data-v="1:1" aria-pressed="false">1:1</button>
           <button type="button" data-v="4:5" aria-pressed="true">4:5</button>
@@ -748,160 +618,64 @@
           <button type="button" data-v="9:16" aria-pressed="false">9:16</button>
           <button type="button" data-v="5:4" aria-pressed="false">5:4</button>
           <button type="button" data-v="16:9" aria-pressed="false">16:9</button>
-        </div>
-      </div>
-      <div class="fld" style="margin-top:14px">
-        <div class="lab">가로 크기</div>
-        <div class="step" data-for="pw"><b>−</b><span class="n"></span><input type="range" id="pw" min="500" max="2000" step="20" value="900"><b>+</b></div>
-      </div>
-      <div class="row" style="margin-top:14px">
-        <div class="fld">
-          <div class="lab">가로 여백</div>
-          <div class="step" data-for="padX"><b>−</b><span class="n"></span><input type="range" id="padX" min="0" max="300" step="5" value="80"><b>+</b></div>
-        </div>
-        <div class="fld">
-          <div class="lab">세로 여백</div>
-          <div class="step" data-for="padY"><b>−</b><span class="n"></span><input type="range" id="padY" min="0" max="300" step="5" value="70"><b>+</b></div>
-        </div>
-      </div>
-      <p class="warn" id="overflow" hidden></p>
-      <div class="row" style="margin-top:14px">
-        <div class="fld">
-          <div class="lab">제목 크기</div>
-          <div class="step" data-for="ts"><b>−</b><span class="n"></span><input type="range" id="ts" min="12" max="90" step="2" value="32"><b>+</b></div>
-        </div>
-        <div class="fld">
-          <div class="lab">제목 아래</div>
-          <div class="step" data-for="tg"><b>−</b><span class="n"></span><input type="range" id="tg" min="0" max="120" step="2" value="28"><b>+</b></div>
-        </div>
-      </div>
-        <div class="grp">
-          <h4 class="sec__t">저장 해상도</h4>
-      <div class="fld">
-        <div class="seg" id="segScale">
+        </div></div>
+        <div class="set-pair"><div class="set-row"><span class="set-lab">가로 크기</span><div class="step" data-for="pw"><b>−</b><span class="n"></span><input type="range" id="pw" min="500" max="2000" step="20" value="900"><b>+</b></div></div><span></span></div>
+        <div class="set-pair"><div class="set-row"><span class="set-lab">가로 여백</span><div class="step" data-for="padX"><b>−</b><span class="n"></span><input type="range" id="padX" min="0" max="300" step="5" value="80"><b>+</b></div></div><div class="set-row"><span class="set-lab">세로 여백</span><div class="step" data-for="padY"><b>−</b><span class="n"></span><input type="range" id="padY" min="0" max="300" step="5" value="70"><b>+</b></div></div></div>
+        <p class="warn" id="overflow" hidden></p>
+        <div class="set-pair"><div class="set-row"><span class="set-lab">제목 크기</span><div class="step" data-for="ts"><b>−</b><span class="n"></span><input type="range" id="ts" min="12" max="90" step="2" value="32"><b>+</b></div></div><div class="set-row"><span class="set-lab">제목 아래</span><div class="step" data-for="tg"><b>−</b><span class="n"></span><input type="range" id="tg" min="0" max="120" step="2" value="28"><b>+</b></div></div></div>
+        <div class="grp"><div class="set-pair"><div class="set-row"><span class="set-lab">저장 해상도</span><div class="seg" id="segScale">
           <button type="button" data-v="1" aria-pressed="false">1배</button>
           <button type="button" data-v="2" aria-pressed="true">2배</button>
           <button type="button" data-v="3" aria-pressed="false">3배</button>
-        </div>
-      </div>
-        </div>
+        </div></div><span></span></div></div>
       </div>
       <div class="tabp" id="t-chr" role="tabpanel" hidden>
-      <p class="empty" id="charEmpty">이름과 색상 등록이 가능합니다</p>
-      <div class="chips" id="charList"></div>
-      <div class="form" id="charForm" hidden>
-        <div class="fld">
-          <div class="lab">이름</div>
-          <input type="text" id="chName" maxlength="24" placeholder="만약">
+        <p class="empty" id="charEmpty">이름과 색상 등록이 가능합니다</p>
+        <div class="chips" id="charList"></div>
+        <div class="form" id="charForm" hidden>
+        <div class="set-row"><span class="set-lab">이름</span><input type="text" id="chName" maxlength="24" placeholder="만약"></div>
+        <div class="set-row"><span class="set-lab">색</span><div class="c__box"><input type="color" id="chColor" value="#2d4a3e"><input class="c__hex" type="text" id="chColorT" value="#2d4a3e"></div></div>
+        <div class="form__btns"><button class="act act--sub" id="chDel" type="button" style="color:var(--danger);border-color:var(--danger);margin-right:auto">삭제</button><button class="act act--sub" id="chCancel" type="button">취소</button><button class="act act--go" id="chSave" type="button">저장</button></div>
         </div>
-        <div class="fld" style="margin-top:12px">
-          <div class="lab">색</div>
-          <div class="c__box">
-            <input type="color" id="chColor" value="#2d4a3e">
-            <input class="c__hex" type="text" id="chColorT" value="#2d4a3e">
-          </div>
-        </div>
-        <div class="form__btns">
-          <button class="act act--sub" id="chDel" type="button" style="color:var(--danger);border-color:var(--danger);margin-right:auto">삭제</button>
-          <button class="act act--sub" id="chCancel" type="button">취소</button>
-          <button class="act act--go" id="chSave" type="button">저장</button>
-        </div>
-      </div>
-      <button class="act act--sub btn-full" id="chAdd" type="button">＋ 인물 추가</button>
-      <label class="sw" style="margin-top:12px">
-        <span class="sw__t"><b>대사에도 인물 색</b></span>
-        <input type="checkbox" id="charTint">
-      </label>
+        <button class="act act--sub btn-full" id="chAdd" type="button">＋ 인물 추가</button>
+        <label class="sw"><span class="sw__t"><b>대사에도 인물 색</b></span><input type="checkbox" id="charTint"></label>
       </div>
 
       <div class="tabp" id="t-bub" role="tabpanel" hidden>
-      <div class="fld">
-        <div class="lab">스타일</div>
-        <div class="chips" id="bubStyles"></div>
-      </div>
-      <div class="fld" style="margin-top:4px">
-        <div class="lab">모양</div>
-        <div class="seg" id="segBubShape">
+        <div class="set-row"><span class="set-lab">스타일</span><div class="chips" id="bubStyles"></div></div>
+        <div class="set-row"><span class="set-lab">모양</span><div class="seg" id="segBubShape">
           <button type="button" data-v="ios" aria-pressed="true">아래 꼬리</button>
           <button type="button" data-v="kk" aria-pressed="false">위 꼬리</button>
           <button type="button" data-v="round" aria-pressed="false">꼬리 없음</button>
           <button type="button" data-v="sq" aria-pressed="false">네모</button>
-        </div>
-      </div>
-      <div class="fld" style="margin-top:14px">
-        <div class="lab">정렬</div>
-        <div class="seg" id="segBubAlign">
+        </div></div>
+        <div class="set-row"><span class="set-lab">정렬</span><div class="seg" id="segBubAlign">
           <button type="button" data-v="side" aria-pressed="true">방향대로</button>
           <button type="button" data-v="left" aria-pressed="false">모두 왼쪽</button>
           <button type="button" data-v="center" aria-pressed="false">모두 가운데</button>
           <button type="button" data-v="right" aria-pressed="false">모두 오른쪽</button>
-        </div>
-      </div>
-      <div class="fld" style="margin-top:14px">
-        <div class="lab">배치</div>
-        <div class="seg" id="segBubPlace">
+        </div></div>
+        <div class="set-row"><span class="set-lab">배치</span><div class="seg" id="segBubPlace">
           <button type="button" data-v="full" aria-pressed="true">본문 폭</button>
           <button type="button" data-v="col" aria-pressed="false">대사 칸</button>
           <button type="button" data-v="narrow" aria-pressed="false">가운데 좁게</button>
-        </div>
-      </div>
-      <div class="fld" id="fldBubNar" style="margin-top:14px;display:none">
-        <div class="lab">좁힌 폭</div>
-        <div class="step" data-for="bubNar"><b>−</b><span class="n"></span><input type="range" id="bubNar" min="30" max="100" step="5" value="70"><b>+</b></div>
-      </div>
-      <div class="fld" style="margin-top:14px">
-        <div class="lab">괄호 줄</div>
-        <div class="seg" id="segBubTrMode">
+        </div></div>
+        <div class="set-pair" id="fldBubNar" style="display:none"><span></span><div class="set-row"><span class="set-lab">좁힌 폭</span><div class="step" data-for="bubNar"><b>−</b><span class="n"></span><input type="range" id="bubNar" min="30" max="100" step="5" value="70"><b>+</b></div></div></div>
+        <div class="set-row"><span class="set-lab">괄호 줄</span><div class="seg" id="segBubTrMode">
           <button type="button" data-v="small" aria-pressed="true">작은 글씨로</button>
           <button type="button" data-v="keep" aria-pressed="false">괄호 그대로</button>
-        </div>
-      </div>
-      <div class="row" style="margin-top:14px">
-        <div class="fld">
-          <div class="lab">글자 크기</div>
-          <div class="step" data-for="bubSize"><b>−</b><span class="n"></span><input type="range" id="bubSize" min="60" max="140" step="2" value="92"><b>+</b></div>
-        </div>
-        <div class="fld" id="fldBubTr">
-          <div class="lab">괄호 글자 크기</div>
-          <div class="step" data-for="bubTr"><b>−</b><span class="n"></span><input type="range" id="bubTr" min="50" max="120" step="2" value="90"><b>+</b></div>
-        </div>
-      </div>
-      <div class="fld" style="margin-top:14px">
-        <div class="lab">최대 너비</div>
-        <div class="step" data-for="bubW"><b>−</b><span class="n"></span><input type="range" id="bubW" min="30" max="100" step="2" value="72"><b>+</b></div>
-      </div>
-      <div class="fld" style="margin-top:14px">
-        <div class="lab">말풍선 안 글자</div>
-        <div class="seg" id="segBubText">
+        </div></div>
+        <div class="set-pair"><div class="set-row"><span class="set-lab">글자 크기</span><div class="step" data-for="bubSize"><b>−</b><span class="n"></span><input type="range" id="bubSize" min="60" max="140" step="2" value="92"><b>+</b></div></div><div class="set-row" id="fldBubTr"><span class="set-lab">괄호 글자 크기</span><div class="step" data-for="bubTr"><b>−</b><span class="n"></span><input type="range" id="bubTr" min="50" max="120" step="2" value="90"><b>+</b></div></div></div>
+        <div class="set-pair"><div class="set-row"><span class="set-lab">최대 너비</span><div class="step" data-for="bubW"><b>−</b><span class="n"></span><input type="range" id="bubW" min="30" max="100" step="2" value="72"><b>+</b></div></div><div class="set-row"><span class="set-lab">말풍선 안 글자</span><div class="seg" id="segBubText">
           <button type="button" data-v="left" aria-pressed="true">왼쪽</button>
           <button type="button" data-v="center" aria-pressed="false">가운데</button>
-        </div>
-      </div>
-      <div class="cgrid" style="margin-top:14px">
-        <div class="c"><label>받은 말풍선</label><div class="c__box"><input type="color" id="cBubL" value="#e9e9eb"><input class="c__hex" type="text" id="cBubLT" value="#e9e9eb"></div></div>
-        <div class="c"><label>받은 글자</label><div class="c__box"><input type="color" id="cBubLF" value="#1a1a1a"><input class="c__hex" type="text" id="cBubLFT" value="#1a1a1a"></div></div>
-        <div class="c"><label>보낸 말풍선</label><div class="c__box"><input type="color" id="cBubR" value="#0b84fe"><input class="c__hex" type="text" id="cBubRT" value="#0b84fe"></div></div>
-        <div class="c"><label>보낸 글자</label><div class="c__box"><input type="color" id="cBubRF" value="#ffffff"><input class="c__hex" type="text" id="cBubRFT" value="#ffffff"></div></div>
-      </div>
-      <div class="row" style="margin-top:14px">
-        <div class="fld">
-          <div class="lab">같은 쪽끼리</div>
-          <div class="step" data-for="bubSame"><b>−</b><span class="n"></span><input type="range" id="bubSame" min="0" max="30" step="1" value="4"><b>+</b></div>
-        </div>
-        <div class="fld">
-          <div class="lab">쪽이 바뀔 때</div>
-          <div class="step" data-for="bubSwap"><b>−</b><span class="n"></span><input type="range" id="bubSwap" min="0" max="60" step="1" value="14"><b>+</b></div>
-        </div>
-      </div>
-      <div class="fld" style="margin-top:14px">
-        <div class="lab">말풍선 앞뒤</div>
-        <div class="step" data-for="bubPad"><b>−</b><span class="n"></span><input type="range" id="bubPad" min="0" max="80" step="1" value="18"><b>+</b></div>
-      </div>
-      <label class="sw" style="margin-top:14px">
-        <span class="sw__t"><b>이름 보이기</b></span>
-        <input type="checkbox" id="bubName" checked>
-      </label>
-      <p class="hint"><code>&lt;- 받은 문자</code> <code>-&gt; 보낸 문자</code> <code>&lt;- 이름 | 문자</code> · 바로 아랫줄 <code>(번역)</code>은 같은 말풍선 안에 들어가요</p>
+        </div></div></div>
+        <div class="set-pair"><div class="set-row"><span class="set-lab">받은 말풍선</span><div class="c__box"><input type="color" id="cBubL" value="#e9e9eb"><input class="c__hex" type="text" id="cBubLT" value="#e9e9eb"></div></div><div class="set-row"><span class="set-lab">받은 글자</span><div class="c__box"><input type="color" id="cBubLF" value="#1a1a1a"><input class="c__hex" type="text" id="cBubLFT" value="#1a1a1a"></div></div></div>
+        <div class="set-pair"><div class="set-row"><span class="set-lab">보낸 말풍선</span><div class="c__box"><input type="color" id="cBubR" value="#0b84fe"><input class="c__hex" type="text" id="cBubRT" value="#0b84fe"></div></div><div class="set-row"><span class="set-lab">보낸 글자</span><div class="c__box"><input type="color" id="cBubRF" value="#ffffff"><input class="c__hex" type="text" id="cBubRFT" value="#ffffff"></div></div></div>
+        <div class="set-pair"><div class="set-row"><span class="set-lab">같은 쪽끼리</span><div class="step" data-for="bubSame"><b>−</b><span class="n"></span><input type="range" id="bubSame" min="0" max="30" step="1" value="4"><b>+</b></div></div><div class="set-row"><span class="set-lab">쪽이 바뀔 때</span><div class="step" data-for="bubSwap"><b>−</b><span class="n"></span><input type="range" id="bubSwap" min="0" max="60" step="1" value="14"><b>+</b></div></div></div>
+        <div class="set-pair"><div class="set-row"><span class="set-lab">말풍선 앞뒤</span><div class="step" data-for="bubPad"><b>−</b><span class="n"></span><input type="range" id="bubPad" min="0" max="80" step="1" value="18"><b>+</b></div></div><span></span></div>
+        <label class="sw"><span class="sw__t"><b>이름 보이기</b></span><input type="checkbox" id="bubName" checked></label>
+        <p class="hint"><code>&lt;- 받은 문자</code> <code>-&gt; 보낸 문자</code> <code>&lt;- 이름 | 문자</code> · 바로 아랫줄 <code>(번역)</code>은 같은 말풍선 안에 들어가요</p>
       </div>
 
       </div>
